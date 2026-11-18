@@ -1,6 +1,9 @@
+import Search from "../components/Search"
+import OpportunityCard from "../components/OpportunityCard"
 const FindOpportunities = () => {
     return <div>
-        Opportunity Page
+        <Search className="justify-self-center"/>
+        <OpportunityCard />
     </div>
 }
 
