@@ -4,13 +4,13 @@ import Footer from './Footer'
 
 function Layout() {
     return (
-        <>  
+        <div className="min-h-screen flex flex-col bg-amber-50">
             <NavBar />
-            <main className="page h-screen bg-amber-50">
+            <main className="flex-1">
                 <Outlet />
             </main>
             <Footer />
-        </>
+        </div>
     )
 }
 

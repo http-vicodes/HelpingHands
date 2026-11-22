@@ -1,38 +1,41 @@
-
 const Search = () => {
     return (
-       <form className="flex flex-col bg-white p-8 border-2 border-stone-200 rounded-xl w-3/5">
-            <div className="flex justify-inbetween">
+       <form className="flex flex-col bg-white p-8 border border-stone-200 rounded-xl w-full">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="flex flex-col">
-                    <label className="text-sm font-medium mb-3" htmlFor="search">Search</label>
-                    <input className="border-2 border-stone-200 rounded-md w-48 h-8 mr-2" id="search" name="search" type="text"/>
+                    <label className="text-xs font-semibold mb-1" htmlFor="search">Search</label>
+                    <input className="w-full border border-stone-200 rounded-md px-3 py-2 text-sm" id="search" name="search" type="text"/>
                 </div>
                 <div className="flex flex-col">
-                    <label className="text-sm font-medium mb-3" htmlFor="category">Category</label>
-                    <input className="border-2 border-stone-200 rounded-md w-48 h-8 mr-2" id="category" name="category" type="text"/>
+                    <label className="text-xs font-semibold mb-1" htmlFor="category">Category</label>
+                    <select className="w-full border border-stone-200 rounded-md px-3 py-2 text-sm bg-white" id="category" name="category">
+                        <option value="">All categories</option>
+                    </select>
                 </div>
                 <div className="flex flex-col">
-                    <label className="text-sm font-medium mb-3" htmlFor="location">Location</label>
-                    <input className="border-2 border-stone-200 rounded-md w-48 h-8 mr-2" id="location" name="location" type="text"/>
+                    <label className="text-xs font-semibold mb-1" htmlFor="location">Location</label>
+                    <select className="w-full border border-stone-200 rounded-md px-3 py-2 text-sm bg-white" id="location" name="location">
+                        <option value="">All locations</option>
+                    </select>
                 </div>
                 <div className="flex flex-col">
-                    <label className="text-sm font-medium mb-3" htmlFor="date">Date</label>
-                    <input className="border-2 border-stone-200 rounded-md w-48 h-8 mr-2" id="date" name="date" type="date"/>
+                    <label className="text-xs font-semibold mb-1" htmlFor="date">From date</label>
+                    <input className="w-full border border-stone-200 rounded-md px-3 py-2 text-sm" id="date" name="date" type="date"/>
                 </div>
             </div>
-            
-            <div className="flex mt-3">
-                <div className="flex border rounded-full p-2 m-4">
-                    <label className="text-sm font-semibold mr-4">Show my best matches first</label>
-                    <input type="checkbox" />
-                </div>
-                <div className="flex border rounded-full p-2 m-4">
-                    <label className="text-sm font-semibold mr-4">Hide full activities</label>
-                    <input type="checkbox" />
-                </div>
-                <button className="ml-38">Clear filters</button>
+
+            <div className="flex flex-wrap items-center gap-2 mt-4">
+                <label className="flex items-center border border-stone-200 rounded-full px-3 py-2 has-checked:bg-green-50 has-checked:border-green-700">
+                    <input className="accent-green-700" type="checkbox" name="bestMatches" value="true" />
+                    <span className="text-sm font-semibold ml-2">Show my best matches first</span>
+                </label>
+                <label className="flex items-center border border-stone-200 rounded-full px-3 py-2 has-checked:bg-green-50 has-checked:border-green-700">
+                    <input className="accent-green-700" type="checkbox" name="hideFull" value="true" />
+                    <span className="text-sm font-semibold ml-2">Hide full activities</span>
+                </label>
+                <button className="ml-auto text-sm font-medium px-3 py-1 rounded-md bg-green-50 text-green-800" type="reset">Clear filters</button>
             </div>
-       </form> 
+       </form>
     )
 }
 

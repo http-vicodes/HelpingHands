@@ -1,7 +1,7 @@
 
 import { NavLink } from 'react-router'
 const NavBar = () => {
-    return <div className="flex justify-around shadow-md mb-1 p-2 w-screen">
+    return <div className="bg-white flex justify-around shadow-md mb-1 p-2 w-screen">
         <div className="font-nunito font-bold text-2xl flex items-center">
             <h1 className="text-green-600 ">Helping</h1><h1 className="text-orange-400 text-bold">Hands</h1>
         </div>
