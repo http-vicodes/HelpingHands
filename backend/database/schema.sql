@@ -1,6 +1,17 @@
 CREATE DATABASE IF NOT EXISTS helping_hands;
 USE helping_hands;
 
+DROP TABLE IF EXISTS opportunity_skills;
+DROP TABLE IF EXISTS profile_availability;
+DROP TABLE IF EXISTS profile_skills;
+DROP TABLE IF EXISTS profile_interests;
+DROP TABLE IF EXISTS opportunities;
+DROP TABLE IF EXISTS profiles;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS skills;
+DROP TABLE IF EXISTS opportunity_types;
+DROP TABLE IF EXISTS sectors;
+
 CREATE TABLE sectors (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL UNIQUE
@@ -18,20 +29,20 @@ CREATE TABLE skills (
     FOREIGN KEY (sector_id) REFERENCES sectors(id)
 );
 
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE
+);
+
 CREATE TABLE profiles (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     location VARCHAR(255) NOT NULL,
     university VARCHAR(255) NULL,
     type_preference_id BIGINT NULL,
+    user_id BIGINT NOT NULL UNIQUE,
+    FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (type_preference_id) REFERENCES opportunity_types(id)
-);
-
-CREATE TABLE users (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    profile_id BIGINT NOT NULL UNIQUE,
-    FOREIGN KEY (profile_id) REFERENCES profiles(id)
 );
 
 CREATE TABLE opportunities (
