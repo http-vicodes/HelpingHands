@@ -1,6 +1,26 @@
+import { useState } from 'react'
+
 const ProfileForm = () => {
+    [values, setValues] = useState({
+        name: '',
+        email: '',
+        university: '',
+        location: '',
+        interests: '',
+        skills: '',
+        availability: '',
+        types: '',
+        
+    })
+    
+    function handleSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+        const query = formData.get
+    }
     return (
-        <form className="bg-white p-8 flex flex-col rounded-lg">
+        <form className="bg-white p-8 flex flex-col rounded-lg" onSubmit={handleSubmit}>
             <h1 className="text-xl font-nunito font-bold mb-2">Your details</h1>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
