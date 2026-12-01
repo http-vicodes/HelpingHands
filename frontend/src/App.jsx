@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import HomePage from './Pages/HomePage'
 import FindOpportunities from './Pages/FindOpportunities'
 import MyProfile from './Pages/MyProfile'
+import EditProfile from './Pages/EditProfile'
 import VolunteerDashboardPage from './Pages/VolunteerDashboardPage'
 import SignUpPage from './Pages/SignUpPage'
 import './App.css'
@@ -15,6 +16,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/opportunities" element={<FindOpportunities />} />
         <Route path="/profile" element={<MyProfile />} />
+        <Route path="/editprofile" element={<EditProfile />} />
         <Route path="/dashboard" element={<VolunteerDashboardPage />} />
         <Route path="signup" element={<SignUpPage />} />
       </Route>
