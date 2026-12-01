@@ -141,6 +141,34 @@ function getProfileById($pdo, $id) {
     return $profile === false ? null : $profile;
 }
 
+function getProfileIdByClerkUserId($pdo, $clerkUserId) {
+    $statement = $pdo->prepare(
+        "SELECT profiles.id
+        FROM profiles
+        JOIN users ON users.id = profiles.user_id
+        WHERE users.clerk_user_id = :clerk_user_id"
+    );
+    $statement->execute(["clerk_user_id" => $clerkUserId]);
+    $profileId = $statement->fetchColumn();
+
+    return $profileId === false ? null : (int) $profileId;
+}
+
+function profileBelongsToClerkUser($pdo, $id, $clerkUserId) {
+    $statement = $pdo->prepare(
+        "SELECT 1
+        FROM profiles
+        JOIN users ON users.id = profiles.user_id
+        WHERE profiles.id = :id AND users.clerk_user_id = :clerk_user_id"
+    );
+    $statement->execute([
+        "id" => $id,
+        "clerk_user_id" => $clerkUserId
+    ]);
+
+    return $statement->fetchColumn() !== false;
+}
+
 function getProfileForEdit($pdo, $id) {
     $profile = getProfileById($pdo, $id);
     if ($profile === null) {
@@ -184,12 +212,13 @@ function getAllOpportunityTypes($pdo) {
 
 // function to create, update and  delete data from the database
 
-function createUser($pdo, $user) {
+function createUser($pdo, $user, $clerkUserId) {
     $statement = $pdo->prepare(
-        "INSERT INTO users (name, email)
-        VALUES (:name, :email)"
+        "INSERT INTO users (clerk_user_id, name, email)
+        VALUES (:clerk_user_id, :name, :email)"
     );
     $statement->execute([
+        "clerk_user_id" => $clerkUserId,
         "name" => $user["name"],
         "email" => $user["email"]
     ]);

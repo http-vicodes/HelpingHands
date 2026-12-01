@@ -9,11 +9,10 @@ const FindOpportunities = () => {
     const [searchParams, setSearchParams] = useSearchParams()
     const [hideFull, setHideFull] = useState(false)
     const [showBestMatches, setShowBestMatches] = useState(false)
-    const profileId = sessionStorage.getItem('profileId')
+    const profileResult = useApi('/profile.php')
     const requestParams = new URLSearchParams(searchParams)
-    if (showBestMatches && profileId) {
+    if (showBestMatches && profileResult.data?.id) {
         requestParams.set('best_matches', 'true')
-        requestParams.set('profile_id', profileId)
     }
     const queryString = requestParams.toString()
     const requestPath = `/opportunities.php${queryString ? `?${queryString}` : ''}`
@@ -55,7 +54,7 @@ const FindOpportunities = () => {
             onHideFullChange={(event) => setHideFull(event.target.checked)}
             showBestMatches={showBestMatches}
             onBestMatchesChange={(event) => setShowBestMatches(event.target.checked)}
-            canShowBestMatches={Boolean(profileId)}
+            canShowBestMatches={Boolean(profileResult.data?.id)}
         />
         <p className="text-xs text-stone-500 mt-6">
             {loading ? "Loading opportunities..." : `${displayedOpportunities.length} opportunities found`}

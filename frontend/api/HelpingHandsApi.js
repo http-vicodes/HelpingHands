@@ -12,13 +12,17 @@ export class ApiError extends Error {
 }
 
 // Send one request. Returns the data from the response, or throws an ApiError.
-export async function request(path, options = {}) {
+export async function request(path, options = {}, token = null) {
     let response 
     try {
         // Sends the request. It only fails (throws) if there is no response at all: the
         // server is down, offline, or the browser blocked the response. Then status is
         // 0.
-        response = await fetch(API_URL + path, options)
+        const headers = { ...options.headers }
+        if (token) {
+            headers.Authorization = `Bearer ${token}`
+        }
+        response = await fetch(API_URL + path, { ...options, headers })
     } catch {
         throw new ApiError('Could not reach the server. Check that the API is running.', 0)
     }
@@ -50,24 +54,24 @@ export async function request(path, options = {}) {
 
 const JSON_HEADERS = { 'Content-Type': 'application/json'}
 
-export function createProfile(profile) {
+export function createProfile(profile, token) {
     return request('/profile.php', {
         method: 'POST',
         headers: JSON_HEADERS,
         body: JSON.stringify(profile)
-    })
+    }, token)
 }
 
-export function updateProfile(id, profile) {
-    return request(`/profile.php?id=${id}`, {
+export function updateProfile(profile, token) {
+    return request('/profile.php', {
         method: 'PUT',
         headers: JSON_HEADERS,
         body: JSON.stringify(profile)
-    })
+    }, token)
 }   
 
-export function deleteProfile(id) {
-    return request(`/profile.php?id=${id}`, { method: 'DELETE' })
+export function deleteProfile(token) {
+    return request('/profile.php', { method: 'DELETE' }, token)
 }
 
 export function createOpportunity(opportunity) {

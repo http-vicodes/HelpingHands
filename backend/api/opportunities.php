@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . "/../database.php";
 require __DIR__ . "/../functions.php";
+require __DIR__ . "/../auth.php";
 
 header("Content-Type: application/json");
 sendCorsHeaders();
@@ -66,17 +67,12 @@ try {
             if (!is_string($_GET["best_matches"]) || !in_array($_GET["best_matches"], ["true", "false"], true)) {
                 $filterErrors["best_matches"] = "Best matches must be true or false";
             } elseif ($_GET["best_matches"] === "true") {
-                if (!isset($_GET["profile_id"]) || !is_string($_GET["profile_id"])) {
-                    $filterErrors["profile_id"] = "A profile ID is required for matching";
+                $clerkUserId = requireClerkUserId();
+                $profileId = getProfileIdByClerkUserId($pdo, $clerkUserId);
+                if ($profileId === null) {
+                    $profileNotFound = true;
                 } else {
-                    $profileId = filter_var($_GET["profile_id"], FILTER_VALIDATE_INT);
-                    if ($profileId === false || $profileId < 1) {
-                        $filterErrors["profile_id"] = "Profile ID must be a positive integer";
-                    } elseif (getProfileById($pdo, $profileId) === null) {
-                        $profileNotFound = true;
-                    } else {
-                        $filters["profile_id"] = $profileId;
-                    }
+                    $filters["profile_id"] = $profileId;
                 }
             }
         }
@@ -186,6 +182,9 @@ try {
         header("Allow: GET, POST, PUT, DELETE");
         $data = [ "error" => "Method not allowed"];
     }
+} catch (ClerkAuthenticationException $e) {
+    $statusCode = $e->getStatusCode();
+    $data = ["error" => $e->getMessage()];
 } catch (PDOException $e) {
     error_log($e->getMessage());
     $statusCode = 500;
