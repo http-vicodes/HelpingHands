@@ -1,6 +1,0 @@
-{
-    "require": {
-        "ext-openssl": "*",
-        "firebase/php-jwt": "^7.0"
-    }
-}

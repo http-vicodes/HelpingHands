@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . "/../database.php";
 require __DIR__ . "/../functions.php";
-require __DIR__ . "/../auth.php";
 
 header("Content-Type: application/json");
 sendCorsHeaders();
@@ -10,27 +9,19 @@ $statusCode = 200;
 $data = null;
 
 try {
-    $method = $_SERVER["REQUEST_METHOD"];
-    $clerkUserId = $method === "OPTIONS" ? null : requireClerkUserId();
     $pdo = getDBConnection();
+    $method = $_SERVER["REQUEST_METHOD"];
    
     if ($method === "GET") {
-        if (isset($_GET["id"])) {
-            $id = requestId();
-            if ($id === false || $id < 1) {
-                $statusCode = 400;
-                $data = ["error" => "id must be a positive whole number"];
-            }
+        $id = requestId();
+        if ($id === false || $id < 1) {
+            $statusCode = 400;
+            $data = ["error" => "id must be a positive whole number"];
         } else {
-            $id = getProfileIdByClerkUserId($pdo, $clerkUserId);
-        }
-
-        if ($data === null && $statusCode === 200) {
-            if ($id === null || !profileBelongsToClerkUser($pdo, $id, $clerkUserId)) {
+            $data = getProfileForEdit($pdo, $id);
+            if ($data === null) {
                 $statusCode = 404;
                 $data = ["error" => "Profile not found"];
-            } else {
-                $data = getProfileForEdit($pdo, $id);
             }
         }
     } elseif ($method === "POST") {
@@ -44,12 +35,9 @@ try {
             if (count($errors) > 0) {
                 $statusCode = 400;
                 $data = ["error" => "Validation failed", "details" => $errors];
-            } elseif (getProfileIdByClerkUserId($pdo, $clerkUserId) !== null) {
-                $statusCode = 409;
-                $data = ["error" => "Your account already has a profile"];
             } else {
                 $pdo->beginTransaction();
-                $userId = createUser($pdo, $input, $clerkUserId);
+                $userId = createUser($pdo, $input);
                 $profile = [
                     "location" => trim($input["location"]),
                     "university" => isset($input["university"]) && trim($input["university"]) !== ""
@@ -80,14 +68,12 @@ try {
 
         }
     } elseif ($method === "PUT") {
-        $id = isset($_GET["id"])
-            ? requestId()
-            : getProfileIdByClerkUserId($pdo, $clerkUserId);
+        $id = requestId();
 
         if ($id === false) {
             $statusCode = 400;
             $data = ["error" => "id must be a whole number"];
-        } elseif ($id === null || $id < 1 || !profileBelongsToClerkUser($pdo, $id, $clerkUserId)) {
+        } elseif ($id < 1 || getProfileById($pdo, $id) === null) {
             $statusCode = 404;
             $data = ["error" => "Profile not found"];
         } else {
@@ -112,15 +98,10 @@ try {
             }
         }
     } elseif ($method === "DELETE") {
-        $id = isset($_GET["id"])
-            ? requestId()
-            : getProfileIdByClerkUserId($pdo, $clerkUserId);
-        if ($id === false) {
+        $id = requestId();
+        if ($id === false || $id < 1) {
             $statusCode = 400;
             $data = ["error" => "id must be a positive whole number"];
-        } elseif ($id === null || $id < 1 || !profileBelongsToClerkUser($pdo, $id, $clerkUserId)) {
-            $statusCode = 404;
-            $data = ["error" => "Profile not found"];
         } else {
             $pdo->beginTransaction();
             if (!deleteProfile($pdo, $id)) {
@@ -141,9 +122,6 @@ try {
         header("Allow: GET, POST, PUT, DELETE");
         $data = [ "error" => "Method not allowed"];
     }
-} catch (ClerkAuthenticationException $e) {
-    $statusCode = $e->getStatusCode();
-    $data = ["error" => $e->getMessage()];
 } catch (PDOException $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
@@ -151,7 +129,7 @@ try {
     error_log($e->getMessage());
     if ($e->getCode() === "23000") {
         $statusCode = 409;
-        $data = ["error" => "A profile for this account or a user with that email already exists"];
+        $data = ["error" => "A user with that email already exists"];
     } else {
         $statusCode = 500;
         $data = ["error" => "Database error"];

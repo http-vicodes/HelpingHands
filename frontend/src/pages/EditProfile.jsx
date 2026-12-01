@@ -1,24 +1,33 @@
 import { Link, useNavigate } from 'react-router'
-import { useAuth } from '@clerk/react'
 import useApi from '../../hooks/useApi.js'
 import { updateProfile } from '../../api/HelpingHandsApi.js'
 import ProfileForm from '../components/ProfileForm'
 
 const EditProfile = () => {
-    return <EditProfileForm />
+    const profileId = sessionStorage.getItem('profileId')
+
+    if (!profileId) {
+        return (
+            <div className="p-12" role="alert">
+                <p>No saved profile was found. Create a profile first.</p>
+                <Link className="text-green-800 underline" to="/profile">Go to My Profile</Link>
+            </div>
+        )
+    }
+
+    return <EditProfileForm profileId={profileId} />
 }
 
-const EditProfileForm = () => {
+const EditProfileForm = ({ profileId }) => {
     const navigate = useNavigate()
-    const profileResult = useApi('/profile.php')
-    const { getToken } = useAuth()
+    const profileResult = useApi(`/profile.php?id=${encodeURIComponent(profileId)}`)
 
     async function handleSave(profile) {
-        const token = await getToken()
-        await updateProfile(profile, token)
+        await updateProfile(profileId, profile)
         navigate('/profile', {
             replace: true,
             state: {
+                savedProfile: { ...profile, id: Number(profileId) },
                 notice: 'Your profile was successfully updated.'
             }
         })
