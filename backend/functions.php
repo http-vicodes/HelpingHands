@@ -1,0 +1,257 @@
+<?php
+// Application logic: rules and calculations. No HTML, and no stored data.
+
+const ALLOWED_ORIGIN = "http://localhost:5173";
+
+// Tells the browser that a page from ALLOWED_ORIGIN (client) may use this API
+function sendCorsHeaders() {
+    header("Access-Control-Allow-Origin: " . ALLOWED_ORIGIN);
+    header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS ");
+    header("Access-Control-Allow-Headers: Content-Type");
+    
+}
+
+/**
+ * reads and validates presence and type of request w/ content sent by client
+ * 
+ * readJsonBody() reads the JSON that the client sent in the body of a POST or PUT request. It returns the
+ * data as a PHP array, or null if the body is not valid JSON.
+ */
+function readJsonBody() {
+    $input = json_decode(file_get_contents("php://input"), true); // Reads the body of the request, the JSON that the client sent.
+
+    return is_array($input) ? $input : null;
+}
+
+
+
+
+
+function validateOpportunity($input, $pdo) {
+    $errors = [];
+    $name = isset($input["name"]) && is_string($input["name"]) ? trim($input["name"]) : "";
+
+    if ($name === "" || mb_strlen($name) > 100) {
+        $errors["name"] = "Name is required and must be less than 100 characters";
+    }
+    if (!isset($input["organisation"]) || !is_string($input["organisation"]) || trim($input["organisation"]) === "") {
+        $errors["organisation"] = "Organisation is required";
+    }
+    if (!isset($input["start_datetime"]) || !strtotime($input["start_datetime"])) {
+        $errors["start_datetime"] = "Start date and time is required and must be a valid date";
+    }
+    if (!isset($input["end_datetime"]) || !strtotime($input["end_datetime"])) {
+        $errors["end_datetime"] = "End date and time is required and must be a valid date";
+    }
+    if (!isset($input["location"]) || !is_string($input["location"]) || trim($input["location"]) === "") {
+        $errors["location"] = "Location is required";
+    }
+    if (!isset($input["capacity"]) || !is_numeric($input["capacity"]) || $input["capacity"] <= 0) {
+        $errors["capacity"] = "Capacity is required and must be a positive number";
+    }
+    if (!isset($input["sector_id"]) || !is_numeric($input["sector_id"])) {
+        $errors["sector_id"] = "Sector ID is required and must be a number";
+    }
+    if (!isset($input["type_id"]) || !is_numeric($input["type_id"])) {
+        $errors["type_id"] = "Type ID is required and must be a number";
+    }
+
+    return $errors;
+}
+
+
+function validateUser($input, $pdo) {
+    $errors = [];
+    $name = isset($input["name"]) && is_string($input["name"]) ? trim($input["name"]) : "";
+
+    if ($name === "" || mb_strlen($name) > 100) {
+        $errors["name"] = "Name is required and must be less than 100 characters";
+    }
+    if (!isset($input["email"]) || !filter_var($input["email"], FILTER_VALIDATE_EMAIL)) {
+        $errors["email"] = "A valid email is required";
+    }
+    return $errors;
+}
+
+function validateProfile($input, $pdo) {
+    $errors = [];
+    $name = isset($input["name"]) && is_string($input["name"]) ? trim($input["name"]) : "";
+
+    if ($name === "" || mb_strlen($name) > 100) {
+        $errors["name"] = "Name is required and must be less than 100 characters";
+    }
+    if (!isset($input["email"]) || !is_string($input["email"]) || !filter_var($input["email"], FILTER_VALIDATE_EMAIL)) {
+        $errors["email"] = "A valid email is required";
+    }
+    if (!isset($input["location"]) || !is_string($input["location"]) || trim($input["location"]) === "") {
+        $errors["location"] = "Location is required";
+    }
+
+    foreach ([
+        "interests" => ["table" => "sectors", "required" => true],
+        "skills" => ["table" => "skills", "required" => false],
+    ] as $field => $rule) {
+        $ids = $input[$field] ?? [];
+        if (!is_array($ids) || ($rule["required"] && count($ids) === 0)) {
+            $errors[$field] = $rule["required"]
+                ? "At least one interest is required"
+                : "Skills must be a list";
+            continue;
+        }
+
+        $statement = $pdo->prepare("SELECT COUNT(*) FROM {$rule["table"]} WHERE id = :id");
+        foreach ($ids as $id) {
+            if (filter_var($id, FILTER_VALIDATE_INT) === false || (int) $id < 1) {
+                $errors[$field] = "Selected {$field} must have valid IDs";
+                break;
+            }
+            $statement->execute(["id" => $id]);
+            if ((int) $statement->fetchColumn() === 0) {
+                $errors[$field] = "One or more selected {$field} are unavailable";
+                break;
+            }
+        }
+    }
+
+    $availability = $input["availability"] ?? null;
+    $validDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    if (!is_array($availability) || count($availability) === 0) {
+        $errors["availability"] = "At least one availability day is required";
+    } elseif (count(array_diff($availability, $validDays)) > 0) {
+        $errors["availability"] = "Availability contains an invalid day";
+    }
+
+    $typePreferenceId = $input["type_preference_id"] ?? null;
+    if ($typePreferenceId !== null && $typePreferenceId !== "") {
+        if (filter_var($typePreferenceId, FILTER_VALIDATE_INT) === false || (int) $typePreferenceId < 1) {
+            $errors["type_preference_id"] = "Select a valid volunteering type";
+        } else {
+            $statement = $pdo->prepare("SELECT COUNT(*) FROM opportunity_types WHERE id = :id");
+            $statement->execute(["id" => $typePreferenceId]);
+            if ((int) $statement->fetchColumn() === 0) {
+                $errors["type_preference_id"] = "Selected volunteering type is unavailable";
+            }
+        }
+    }
+
+    return $errors;
+}
+
+function requestId() {
+/**
+ * Reads and validates id sent by client through URL
+ * 
+ * requestId() reads the id from the address, as in tasks.php?id=3. 
+ * It returns the id as a whole number, or false if the id is missing or is not a whole number. 
+ * PUT and DELETE use it, so each endpoint does not repeat the check.
+ */
+    if (!isset($_GET["id"])) {
+        return false; //variable is empty
+    }
+
+    return filter_var($_GET["id"], FILTER_VALIDATE_INT);
+}
+
+function requestName() {
+    if (!isset($_GET["name"])) {
+        return false; //variable is empty
+    }
+
+    return trim($_GET["name"]);
+}
+
+function requestEmail() {
+    if (!isset($_GET["email"])) {
+        return false; //variable is empty
+    }
+
+    return trim($_GET["email"]);
+}
+
+function requestLocation() {
+    if (!isset($_GET["location"])) {
+        return false; //variable is empty
+    }
+
+    return trim($_GET["location"]);
+}
+
+function requestCategory() {
+    if (!isset($_GET["category"])) {
+        return false; //variable is empty
+    }
+
+    return trim($_GET["category"]);
+}
+
+function requestDate() {
+    if (!isset($_GET["date"])) {
+        return false; //variable is empty
+    }
+
+    return trim($_GET["date"]);
+}
+
+function parseOpportunityDateTime($datetime) {
+    try {
+        return new DateTimeImmutable($datetime);
+    } catch (Exception $exception) {
+        return null;
+    }
+}
+
+function formatOpportunityDateTime($startDatetime, $endDatetime) {
+    $start = parseOpportunityDateTime($startDatetime);
+    $end = parseOpportunityDateTime($endDatetime);
+
+    if ($start === null || $end === null) {
+        return "Date and time unavailable";
+    }
+
+    $startText = $start->format("D jS M Y H:i");
+    $endText = $start->format("Y-m-d") === $end->format("Y-m-d")
+        ? $end->format("H:i")
+        : $end->format("D jS M Y H:i");
+
+    return "$startText - $endText";
+}
+
+function formatDuration($startDatetime, $endDatetime) {
+    $start = parseOpportunityDateTime($startDatetime);
+    $end = parseOpportunityDateTime($endDatetime);
+
+    if ($start === null || $end === null) {
+        return "Duration unavailable";
+    }
+
+    $totalMinutes = (int) round(($end->getTimestamp() - $start->getTimestamp()) / 60);
+    if ($totalMinutes < 0) {
+        return "Duration unavailable";
+    }
+
+    $hours = intdiv($totalMinutes, 60);
+    $minutes = $totalMinutes % 60;
+    $parts = [];
+
+    if ($hours > 0) {
+        $parts[] = $hours . ($hours === 1 ? " hr" : " hrs");
+    }
+    if ($minutes > 0) {
+        $parts[] = $minutes . " min";
+    }
+
+    return count($parts) > 0 ? implode(" ", $parts) : "Less than a minute";
+}
+
+function addOpportunityDisplayFields($opportunity) {
+    $opportunity["formatted_date_time"] = formatOpportunityDateTime(
+        $opportunity["start_datetime"],
+        $opportunity["end_datetime"]
+    );
+    $opportunity["duration"] = formatDuration(
+        $opportunity["start_datetime"],
+        $opportunity["end_datetime"]
+    );
+
+    return $opportunity;
+}
