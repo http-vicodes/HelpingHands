@@ -3,13 +3,18 @@ import OpportunityCard from "../components/OpportunityCard"
 import useApi from "../../hooks/useApi.js"
 import { useSearchParams } from 'react-router'
 import { useState } from "react"
+import { useUser } from '@clerk/react'
 
 
 const FindOpportunities = () => {
     const [searchParams, setSearchParams] = useSearchParams()
     const [hideFull, setHideFull] = useState(false)
     const [showBestMatches, setShowBestMatches] = useState(false)
+    const { isSignedIn, user } = useUser()
     const profileId = sessionStorage.getItem('profileId')
+    const canShowBestMatches = isSignedIn
+        && user?.unsafeMetadata?.accountType === 'student'
+        && Boolean(profileId)
     const requestParams = new URLSearchParams(searchParams)
     if (showBestMatches && profileId) {
         requestParams.set('best_matches', 'true')
@@ -42,6 +47,15 @@ const FindOpportunities = () => {
         setShowBestMatches(false)
     }
 
+    function handleBestMatchesChange(event) {
+        if (!canShowBestMatches) {
+            window.alert('Please log in as a volunteer and complete your profile before using opportunity matching.')
+            return
+        }
+
+        setShowBestMatches(event.target.checked)
+    }
+
     return <div className="max-w-6xl mx-auto px-4 pb-14">
         <div className="py-14">
             <h1 className="text-4xl font-nunito font-bold mb-2">Find opportunities</h1>
@@ -54,8 +68,7 @@ const FindOpportunities = () => {
             hideFull={hideFull}
             onHideFullChange={(event) => setHideFull(event.target.checked)}
             showBestMatches={showBestMatches}
-            onBestMatchesChange={(event) => setShowBestMatches(event.target.checked)}
-            canShowBestMatches={Boolean(profileId)}
+            onBestMatchesChange={handleBestMatchesChange}
         />
         <p className="text-xs text-stone-500 mt-6">
             {loading ? "Loading opportunities..." : `${displayedOpportunities.length} opportunities found`}

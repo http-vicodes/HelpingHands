@@ -8,7 +8,6 @@ const Search = ({
     onHideFullChange,
     showBestMatches,
     onBestMatchesChange,
-    canShowBestMatches,
 }) => {
     const sectorsResult = useApi('/sectors.php')
     
@@ -45,16 +44,12 @@ const Search = ({
                     <input
                         checked={showBestMatches}
                         onChange={onBestMatchesChange}
-                        disabled={!canShowBestMatches}
                         className="accent-green-700"
                         type="checkbox"
                         name="bestMatches"
                     />
                     <span className="text-sm font-semibold ml-2">Show my best matches first</span>
                 </label>
-                {!canShowBestMatches && (
-                    <span className="text-xs text-stone-500">Save your profile to enable matching.</span>
-                )}
                 <label className="flex items-center border border-stone-200 rounded-full px-3 py-2 has-checked:bg-green-50 has-checked:border-green-700">
                     <input onChange={onHideFullChange} checked={hideFull} className="accent-green-700" type="checkbox" name="hideFull" value="true" />
                     <span className="text-sm font-semibold ml-2">Hide full activities</span>

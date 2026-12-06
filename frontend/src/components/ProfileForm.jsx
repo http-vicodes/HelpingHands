@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useUser } from '@clerk/react'
 import useApi from '../../hooks/useApi.js'
 
 const ProfileForm = ({ onSave, initialValues = null, submitLabel = 'Save Profile' }) => {
+    const { user } = useUser()
     const skillsResult = useApi('/skills.php')
     const sectorsResult = useApi('/sectors.php')
     const typesResult = useApi('/opportunity-types.php')
@@ -12,7 +14,6 @@ const ProfileForm = ({ onSave, initialValues = null, submitLabel = 'Save Profile
     const [errors, setErrors] = useState({})
     const [values, setValues] = useState(() => ({
         name: initialValues?.name ?? '',
-        email: initialValues?.email ?? '',
         university: initialValues?.university ?? '',
         location: initialValues?.location ?? '',
         interests: (initialValues?.interests ?? []).map(String),
@@ -67,7 +68,13 @@ const ProfileForm = ({ onSave, initialValues = null, submitLabel = 'Save Profile
         
     async function handleSubmit(event) {
         event.preventDefault();
-        const profile = { ...values }
+        const email = user?.primaryEmailAddress?.emailAddress
+        if (!email) {
+            setErrors({ submit: 'Your Clerk account needs a primary email address to save a profile.' })
+            return
+        }
+
+        const profile = { ...values, email }
         const found = validate(profile)
         setErrors(found)
                 if (Object.keys(found).length > 0) {
@@ -100,10 +107,6 @@ const ProfileForm = ({ onSave, initialValues = null, submitLabel = 'Save Profile
                 <div className="flex flex-col">
                     <label className="text-xs font-semibold mb-1" htmlFor="name">Full name*</label>
                     <input onChange={handleChange} value={values.name} className="w-full border border-stone-200 rounded-md px-3 py-2 text-sm" id="name" name="name" type="text"/>
-                </div>
-                <div className="flex flex-col">
-                    <label className="text-xs font-semibold mb-1" htmlFor="email">Email</label>
-                    <input onChange={handleChange} value={values.email} className="w-full border border-stone-200 rounded-md px-3 py-2 text-sm" id="email" name="email" type="text"/>
                 </div>
                 <div className="flex flex-col">
                     <label className="text-xs font-semibold mb-1" htmlFor="university">University/College</label>

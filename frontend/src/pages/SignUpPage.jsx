@@ -1,7 +1,71 @@
-const SignUpPage = () => {
-    return <div>
-        SignUp
-    </div>
+import { useState } from 'react'
+import { SignUp } from '@clerk/react'
+
+const accountTypes = [
+    {
+        id: 'student',
+        title: 'Student',
+        description: 'Find and join volunteering activities.',
+    },
+    {
+        id: 'charity',
+        title: 'Charity',
+        description: 'Coordinate volunteering opportunities for your organisation.',
+    },
+]
+
+function SignUpPage() {
+    const [accountType, setAccountType] = useState('')
+    const selectedAccountType = accountTypes.find((type) => type.id === accountType)
+
+    return (
+        <section className="mx-auto max-w-3xl px-4 py-10">
+            <h1 className="mb-2 text-center text-2xl font-bold">
+                {selectedAccountType ? `Create your ${selectedAccountType.title} account` : 'Create your account'}
+            </h1>
+            {selectedAccountType ? (
+                <>
+                    <div className="mb-6 flex items-center justify-center gap-3">
+                        <p className="text-stone-600">Account type: {selectedAccountType.title}</p>
+                        <button
+                            type="button"
+                            className="text-sm text-green-700 underline"
+                            onClick={() => setAccountType('')}
+                        >
+                            Change
+                        </button>
+                    </div>
+                    <div className="flex justify-center">
+                        <SignUp
+                            routing="path"
+                            path="/signup"
+                            signInUrl="/sign-in"
+                            unsafeMetadata={{ accountType }}
+                            forceRedirectUrl={accountType === 'student' ? '/profile' : '/'}
+                            signInForceRedirectUrl="/auth-redirect"
+                        />
+                    </div>
+                </>
+            ) : (
+                <>
+                    <p className="mb-6 text-center text-stone-600">Choose the account type that best describes you.</p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        {accountTypes.map((type) => (
+                            <button
+                                key={type.id}
+                                type="button"
+                                className="rounded-lg border border-stone-300 bg-white p-5 text-left transition hover:border-green-700"
+                                onClick={() => setAccountType(type.id)}
+                            >
+                                <span className="block font-semibold">{type.title}</span>
+                                <span className="mt-2 block text-sm text-stone-600">{type.description}</span>
+                            </button>
+                        ))}
+                    </div>
+                </>
+            )}
+        </section>
+    )
 }
 
 export default SignUpPage
