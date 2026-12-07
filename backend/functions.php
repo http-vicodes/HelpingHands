@@ -1,13 +1,29 @@
 <?php
 // Application logic: rules and calculations. No HTML, and no stored data.
 
-const ALLOWED_ORIGIN = "http://localhost:5173";
-
-// Tells the browser that a page from ALLOWED_ORIGIN (client) may use this API
 function sendCorsHeaders() {
-    header("Access-Control-Allow-Origin: " . ALLOWED_ORIGIN);
-    header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS ");
-    header("Access-Control-Allow-Headers: Content-Type");
+    $origin = $_SERVER["HTTP_ORIGIN"] ?? "";
+    $configuredOrigins = $_ENV["HELPING_HANDS_ALLOWED_ORIGINS"]
+        ?? $_SERVER["HELPING_HANDS_ALLOWED_ORIGINS"]
+        ?? getenv("HELPING_HANDS_ALLOWED_ORIGINS");
+    if (
+        ($configuredOrigins === false || trim($configuredOrigins) === "") &&
+        PHP_SAPI === "cli-server"
+    ) {
+        $configuredOrigins = "http://localhost:5173";
+    }
+    $allowedOrigins = array_filter(array_map(
+        "trim",
+        explode(",", $configuredOrigins ?: "")
+    ));
+
+    if ($origin !== "" && in_array($origin, $allowedOrigins, true)) {
+        header("Access-Control-Allow-Origin: " . $origin);
+        header("Vary: Origin");
+    }
+
+    header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+    header("Access-Control-Allow-Headers: Content-Type, Authorization");
 }
 
 /**
@@ -78,9 +94,6 @@ function validateProfile($input, $pdo) {
 
     if ($name === "" || mb_strlen($name) > 100) {
         $errors["name"] = "Name is required and must be less than 100 characters";
-    }
-    if (!isset($input["email"]) || !is_string($input["email"]) || !filter_var($input["email"], FILTER_VALIDATE_EMAIL)) {
-        $errors["email"] = "A valid email is required";
     }
     if (!isset($input["location"]) || !is_string($input["location"]) || trim($input["location"]) === "") {
         $errors["location"] = "Location is required";

@@ -50,24 +50,32 @@ export async function request(path, options = {}) {
 
 const JSON_HEADERS = { 'Content-Type': 'application/json'}
 
-export function createProfile(profile) {
-    return request('/profile.php', {
-        method: 'POST',
-        headers: JSON_HEADERS,
-        body: JSON.stringify(profile)
+async function authenticatedProfileRequest(path, method, profile, getToken) {
+    const token = await getToken()
+    if (!token) {
+        throw new ApiError('Please sign in to manage your profile.', 401)
+    }
+
+    return request(path, {
+        method,
+        headers: {
+            ...JSON_HEADERS,
+            Authorization: `Bearer ${token}`,
+        },
+        ...(profile ? { body: JSON.stringify(profile) } : {}),
     })
 }
 
-export function updateProfile(id, profile) {
-    return request(`/profile.php?id=${id}`, {
-        method: 'PUT',
-        headers: JSON_HEADERS,
-        body: JSON.stringify(profile)
-    })
-}   
+export function createProfile(profile, getToken) {
+    return authenticatedProfileRequest('/profile.php', 'POST', profile, getToken)
+}
 
-export function deleteProfile(id) {
-    return request(`/profile.php?id=${id}`, { method: 'DELETE' })
+export function updateProfile(profile, getToken) {
+    return authenticatedProfileRequest('/profile.php', 'PUT', profile, getToken)
+}
+
+export function deleteProfile(getToken) {
+    return authenticatedProfileRequest('/profile.php', 'DELETE', null, getToken)
 }
 
 export function createOpportunity(opportunity) {

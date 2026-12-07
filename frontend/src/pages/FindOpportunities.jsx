@@ -11,18 +11,20 @@ const FindOpportunities = () => {
     const [hideFull, setHideFull] = useState(false)
     const [showBestMatches, setShowBestMatches] = useState(false)
     const { isSignedIn, user } = useUser()
-    const profileId = sessionStorage.getItem('profileId')
+    const profileResult = useApi('/profile.php', { authenticated: true })
     const canShowBestMatches = isSignedIn
         && user?.unsafeMetadata?.accountType === 'student'
-        && Boolean(profileId)
+        && Boolean(profileResult.data)
     const requestParams = new URLSearchParams(searchParams)
-    if (showBestMatches && profileId) {
+    requestParams.delete('profile_id')
+    if (showBestMatches) {
         requestParams.set('best_matches', 'true')
-        requestParams.set('profile_id', profileId)
+    } else {
+        requestParams.delete('best_matches')
     }
     const queryString = requestParams.toString()
     const requestPath = `/opportunities.php${queryString ? `?${queryString}` : ''}`
-    const { data, error, loading, reload } = useApi(requestPath)
+    const { data, error, loading, reload } = useApi(requestPath, { authenticated: showBestMatches })
     const opportunities = Array.isArray(data) ? data : []
     const displayedOpportunities = hideFull
         ? opportunities.filter((opportunity) => Number(opportunity.capacity) > 0)

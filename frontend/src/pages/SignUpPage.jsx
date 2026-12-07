@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { SignUp } from '@clerk/react'
 
+export const SIGNUP_ACCOUNT_TYPE_KEY = 'helpinghands-signup-account-type'
+
 const accountTypes = [
     {
         id: 'student',
@@ -15,8 +17,21 @@ const accountTypes = [
 ]
 
 function SignUpPage() {
-    const [accountType, setAccountType] = useState('')
+    const [accountType, setAccountType] = useState(() => {
+        const savedAccountType = window.sessionStorage.getItem(SIGNUP_ACCOUNT_TYPE_KEY)
+        return accountTypes.some((type) => type.id === savedAccountType) ? savedAccountType : ''
+    })
     const selectedAccountType = accountTypes.find((type) => type.id === accountType)
+
+    function selectAccountType(type) {
+        window.sessionStorage.setItem(SIGNUP_ACCOUNT_TYPE_KEY, type)
+        setAccountType(type)
+    }
+
+    function changeAccountType() {
+        window.sessionStorage.removeItem(SIGNUP_ACCOUNT_TYPE_KEY)
+        setAccountType('')
+    }
 
     return (
         <section className="mx-auto max-w-3xl px-4 py-10">
@@ -30,7 +45,7 @@ function SignUpPage() {
                         <button
                             type="button"
                             className="text-sm text-green-700 underline"
-                            onClick={() => setAccountType('')}
+                            onClick={changeAccountType}
                         >
                             Change
                         </button>
@@ -41,7 +56,7 @@ function SignUpPage() {
                             path="/signup"
                             signInUrl="/sign-in"
                             unsafeMetadata={{ accountType }}
-                            forceRedirectUrl={accountType === 'student' ? '/profile' : '/'}
+                            forceRedirectUrl="/auth-redirect"
                             signInForceRedirectUrl="/auth-redirect"
                         />
                     </div>
@@ -55,7 +70,7 @@ function SignUpPage() {
                                 key={type.id}
                                 type="button"
                                 className="rounded-lg border border-stone-300 bg-white p-5 text-left transition hover:border-green-700"
-                                onClick={() => setAccountType(type.id)}
+                                onClick={() => selectAccountType(type.id)}
                             >
                                 <span className="block font-semibold">{type.title}</span>
                                 <span className="mt-2 block text-sm text-stone-600">{type.description}</span>

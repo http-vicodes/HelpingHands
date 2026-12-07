@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . "/vendor/autoload.php";
+Dotenv\Dotenv::createImmutable(__DIR__)->safeLoad();
+
 const DB_HOST = "localhost";
 const DB_NAME = "helping_hands";
 const DB_USER = "root";
@@ -131,7 +134,7 @@ function getOpportunitiesByFilters($pdo, $filters) {
 
 function getProfileById($pdo, $id) {
     $statement = $pdo->prepare(
-        "SELECT profiles.id, profiles.location, profiles.university, profiles.type_preference_id, profiles.user_id, users.name, users.email
+        "SELECT profiles.id, profiles.location, profiles.university, profiles.type_preference_id, profiles.user_id, users.name
         FROM profiles
         JOIN users ON users.id = profiles.user_id
         WHERE profiles.id = :id"
@@ -184,14 +187,35 @@ function getAllOpportunityTypes($pdo) {
 
 // function to create, update and  delete data from the database
 
-function createUser($pdo, $user) {
+function findUserIdByClerkId($pdo, $clerkUserId) {
+    $statement = $pdo->prepare("SELECT id FROM users WHERE clerk_user_id = :clerk_user_id");
+    $statement->execute(["clerk_user_id" => $clerkUserId]);
+    $userId = $statement->fetchColumn();
+
+    return $userId === false ? null : (int) $userId;
+}
+
+function findProfileIdByClerkId($pdo, $clerkUserId) {
     $statement = $pdo->prepare(
-        "INSERT INTO users (name, email)
-        VALUES (:name, :email)"
+        "SELECT profiles.id
+        FROM profiles
+        JOIN users ON users.id = profiles.user_id
+        WHERE users.clerk_user_id = :clerk_user_id"
+    );
+    $statement->execute(["clerk_user_id" => $clerkUserId]);
+    $profileId = $statement->fetchColumn();
+
+    return $profileId === false ? null : (int) $profileId;
+}
+
+function createUser($pdo, $user, $clerkUserId) {
+    $statement = $pdo->prepare(
+        "INSERT INTO users (name, clerk_user_id)
+        VALUES (:name, :clerk_user_id)"
     );
     $statement->execute([
         "name" => $user["name"],
-        "email" => $user["email"]
+        "clerk_user_id" => $clerkUserId
     ]);
     return (int) $pdo->lastInsertId();
 }
@@ -217,10 +241,9 @@ function updateProfile($pdo, $id, $profile) {
         return false;
     }
 
-    $statement = $pdo->prepare("UPDATE users SET name = :name, email = :email WHERE id = :user_id");
+    $statement = $pdo->prepare("UPDATE users SET name = :name WHERE id = :user_id");
     $statement->execute([
         "name" => $profile["name"],
-        "email" => $profile["email"],
         "user_id" => $existingProfile["user_id"]
     ]);
 

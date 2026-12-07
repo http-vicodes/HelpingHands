@@ -9,7 +9,6 @@ const NavBar = () => {
     const isStudent = isSignedIn && user?.unsafeMetadata?.accountType === 'student'
 
     async function handleSignOut() {
-        sessionStorage.removeItem('profileId')
         navigate('/', { replace: true })
         await signOut()
     }

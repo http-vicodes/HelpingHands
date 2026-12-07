@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useAuth } from '@clerk/react'
 import { request } from '../api/HelpingHandsApi.js'
 
 // Loads data from the API when a page appears, and again if the path changes.
-function useApi(path) {
+function useApi(path, { authenticated = false } = {}) {
+    const { getToken, isLoaded } = useAuth()
     const [attempt, setAttempt] = useState(0)
     const [result, setResult] = useState(null)
     /**
@@ -10,21 +12,32 @@ function useApi(path) {
      * attempt changes.
      */
     useEffect(() => {
+        if (!isLoaded) {
+            return undefined
+        }
+
         let ignore = false
-        
-        request(path)
-            .then((data) => {
+
+        async function load() {
+            try {
+                const token = authenticated ? await getToken() : null
+                const options = token
+                    ? { headers: { Authorization: `Bearer ${token}` } }
+                    : {}
+                const data = await request(path, options)
                 if (!ignore) setResult({ path, attempt, data, error: null })
-            })
-            .catch((error) => {
+            } catch (error) {
                 if (!ignore) setResult({ path, attempt, data: null, error })
-            })
+            }
+        }
+
+        load()
 
         // Runs before the next effect, or when the page goes away.
         return () => {
             ignore = true
         }
-    }, [path, attempt])
+    }, [path, attempt, getToken, isLoaded, authenticated])
 
     /**
      * A stored result only counts if it answers the current request.

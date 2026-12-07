@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Navigate, Routes, Route } from 'react-router'
-import { useAuth, useUser } from '@clerk/react'
+import { useUser } from '@clerk/react'
 import Layout from './components/Layout'
 import HomePage from './Pages/HomePage'
 import FindOpportunities from './Pages/FindOpportunities'
@@ -8,18 +8,10 @@ import MyProfile from './Pages/MyProfile'
 import EditProfile from './Pages/EditProfile'
 import VolunteerDashboardPage from './Pages/VolunteerDashboardPage'
 import SignInPage from './Pages/SignInPage'
-import SignUpPage from './Pages/SignUpPage'
+import SignUpPage, { SIGNUP_ACCOUNT_TYPE_KEY } from './Pages/SignUpPage'
 import './App.css'
 
 function App() {
-  const { isLoaded, isSignedIn } = useAuth()
-
-  useEffect(() => {
-    if (isLoaded && !isSignedIn) {
-      sessionStorage.removeItem('profileId')
-    }
-  }, [isLoaded, isSignedIn])
-
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -58,6 +50,12 @@ function RequireAuth({ children }) {
 
 function AuthRedirect() {
   const { isLoaded, isSignedIn, user } = useUser()
+
+  useEffect(() => {
+    if (isLoaded && isSignedIn) {
+      window.sessionStorage.removeItem(SIGNUP_ACCOUNT_TYPE_KEY)
+    }
+  }, [isLoaded, isSignedIn])
 
   if (!isLoaded) {
     return <p className="p-12">Checking your account...</p>

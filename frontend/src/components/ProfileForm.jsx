@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { useUser } from '@clerk/react'
 import useApi from '../../hooks/useApi.js'
 
 const ProfileForm = ({ onSave, initialValues = null, submitLabel = 'Save Profile' }) => {
-    const { user } = useUser()
     const skillsResult = useApi('/skills.php')
     const sectorsResult = useApi('/sectors.php')
     const typesResult = useApi('/opportunity-types.php')
@@ -68,13 +66,7 @@ const ProfileForm = ({ onSave, initialValues = null, submitLabel = 'Save Profile
         
     async function handleSubmit(event) {
         event.preventDefault();
-        const email = user?.primaryEmailAddress?.emailAddress
-        if (!email) {
-            setErrors({ submit: 'Your Clerk account needs a primary email address to save a profile.' })
-            return
-        }
-
-        const profile = { ...values, email }
+        const profile = { ...values }
         const found = validate(profile)
         setErrors(found)
                 if (Object.keys(found).length > 0) {

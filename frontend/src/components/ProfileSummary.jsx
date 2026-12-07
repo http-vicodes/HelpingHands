@@ -1,3 +1,4 @@
+import { useUser } from '@clerk/react'
 import useApi from '../../hooks/useApi.js'
 
 function getSelectedLabels(ids, options, labelKey) {
@@ -22,6 +23,7 @@ function getOptionStatus(result, ids, labelKey) {
 }
 
 const ProfileSummary = ({ profile, onEdit, onDelete, deleting = false }) => {
+    const { user } = useUser()
     const sectorsResult = useApi('/sectors.php')
     const skillsResult = useApi('/skills.php')
     const typesResult = useApi('/opportunity-types.php')
@@ -39,7 +41,7 @@ const ProfileSummary = ({ profile, onEdit, onDelete, deleting = false }) => {
                 </div>
                 <div>
                     <dt className="font-semibold">Email</dt>
-                    <dd>{profile.email}</dd>
+                    <dd>{user?.primaryEmailAddress?.emailAddress ?? 'Not available'}</dd>
                 </div>
                 <div>
                     <dt className="font-semibold">Location</dt>

@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . "/../database.php";
 require __DIR__ . "/../functions.php";
+require __DIR__ . "/../auth.php";
 
 header("Content-Type: application/json");
 sendCorsHeaders();
@@ -9,8 +10,13 @@ $statusCode = 200;
 $data = null;
 
 try {
-    $pdo = getDBConnection();
     $method = $_SERVER["REQUEST_METHOD"];
+    if ($method === "OPTIONS") {
+        http_response_code(204);
+        exit;
+    }
+
+    $pdo = getDBConnection();
     // One opportunity: opportunities.php?name=Opportunity
     // for basic search by name, we can use the same function as getOpportunityById, 
     // but with a different query
@@ -66,17 +72,12 @@ try {
             if (!is_string($_GET["best_matches"]) || !in_array($_GET["best_matches"], ["true", "false"], true)) {
                 $filterErrors["best_matches"] = "Best matches must be true or false";
             } elseif ($_GET["best_matches"] === "true") {
-                if (!isset($_GET["profile_id"]) || !is_string($_GET["profile_id"])) {
-                    $filterErrors["profile_id"] = "A profile ID is required for matching";
+                $identity = authenticateClerkRequest();
+                $profileId = findProfileIdByClerkId($pdo, $identity["clerk_user_id"]);
+                if ($profileId === null) {
+                    $profileNotFound = true;
                 } else {
-                    $profileId = filter_var($_GET["profile_id"], FILTER_VALIDATE_INT);
-                    if ($profileId === false || $profileId < 1) {
-                        $filterErrors["profile_id"] = "Profile ID must be a positive integer";
-                    } elseif (getProfileById($pdo, $profileId) === null) {
-                        $profileNotFound = true;
-                    } else {
-                        $filters["profile_id"] = $profileId;
-                    }
+                    $filters["profile_id"] = $profileId;
                 }
             }
         }
@@ -190,6 +191,17 @@ try {
     error_log($e->getMessage());
     $statusCode = 500;
     $data = ["error" => "Database error"];
+} catch (ClerkAuthenticationException $e) {
+    $statusCode = 401;
+    $data = ["error" => "Please sign in to use personalized opportunity matching."];
+} catch (ClerkServiceException $e) {
+    error_log($e->getMessage());
+    $statusCode = 502;
+    $data = ["error" => "Could not verify your account with Clerk. Please try again."];
+} catch (RuntimeException $e) {
+    error_log($e->getMessage());
+    $statusCode = 500;
+    $data = ["error" => "The opportunity service is not configured correctly."];
 }
 
 
