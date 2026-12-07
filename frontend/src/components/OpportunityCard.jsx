@@ -1,4 +1,4 @@
-
+import { Calendar, MapPin, Clock } from 'lucide-react'
 
 const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
     return (
@@ -9,9 +9,18 @@ const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
             <p className="text-xs text-stone-500">{opportunity.organisation}</p>
 
             <div className="flex flex-col gap-1 mt-3 text-sm">
-                <p>{opportunity.formatted_date_time}</p>
-                <p>{opportunity.location}</p>
-                <p>{opportunity.duration} · {opportunity.capacity} places left</p>
+                <p className="flex items-center gap-2">
+                    <Calendar size={16} className="shrink-0 text-stone-500" />
+                    {opportunity.formatted_date_time}
+                </p>
+                <p className="flex items-center gap-2">
+                    <MapPin size={16} className="shrink-0 text-stone-500" />
+                    {opportunity.location}
+                </p>
+                <p className="flex items-center gap-2">
+                    <Clock size={16} className="shrink-0 text-stone-500" />
+                    {opportunity.duration} · {opportunity.capacity} places left
+                </p>
             </div>
 
             {showMatchReport && opportunity.matching_reasons?.length > 0 && (

@@ -58,7 +58,7 @@ const FindOpportunities = () => {
         setShowBestMatches(event.target.checked)
     }
 
-    return <div className="max-w-6xl mx-auto px-4 pb-14">
+    return <div className="font-nunito max-w-6xl mx-auto px-4 pb-14">
         <div className="py-14">
             <h1 className="text-4xl font-nunito font-bold mb-2">Find opportunities</h1>
             <p className="text-base font-nunito text-stone-500">Search and filter to find something that suits you</p>

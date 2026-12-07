@@ -46,6 +46,7 @@ function getAllOpportunities($pdo) {
 
 function getOpportunitiesByFilters($pdo, $filters) {
     $hasMatchingProfile = isset($filters["profile_id"]);
+    $hasFeatured = !empty($filters["featured"]);
     $select = "SELECT opportunities.id, opportunities.name, opportunities.organisation, opportunities.start_datetime, opportunities.end_datetime, opportunities.location, opportunities.capacity, sectors.name AS sector_name, opportunity_types.type AS type_name";
 
     if ($hasMatchingProfile) {
@@ -120,12 +121,17 @@ function getOpportunitiesByFilters($pdo, $filters) {
         $conditions[] = "opportunities.start_datetime >= :start_datetime";
         $parameters["start_datetime"] = $filters["date"] . " 00:00:00";
     }
+    if ($hasFeatured) {
+        $conditions[] = "opportunities.start_datetime > CURRENT_TIMESTAMP";
+    }
     if (count($conditions) > 0) {
         $sql .= " WHERE " . implode(" AND ", $conditions);
     }
-    $sql .= $hasMatchingProfile
+    $sql .= $hasFeatured
+        ? " ORDER BY opportunities.start_datetime ASC LIMIT 3"
+        : ($hasMatchingProfile
         ? " ORDER BY matching_score DESC, opportunities.start_datetime ASC"
-        : " ORDER BY opportunities.start_datetime";
+        : " ORDER BY opportunities.start_datetime");
 
     $statement = $pdo->prepare($sql);
     $statement->execute($parameters);

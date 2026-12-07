@@ -67,6 +67,14 @@ try {
             }
         }
 
+        if (isset($_GET["featured"])) {
+            if (!is_string($_GET["featured"]) || !in_array($_GET["featured"], ["true", "false"], true)) {
+                $filterErrors["featured"] = "Featured must be true or false";
+            } elseif ($_GET["featured"] === "true") {
+                $filters["featured"] = true;
+            }
+        }
+
         $profileNotFound = false;
         if (isset($_GET["best_matches"])) {
             if (!is_string($_GET["best_matches"]) || !in_array($_GET["best_matches"], ["true", "false"], true)) {
