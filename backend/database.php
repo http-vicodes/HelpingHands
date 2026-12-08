@@ -29,7 +29,14 @@ function getDBConnection() {
 //Lookup functions to read data from the database
 
 function getOpportunityById($pdo, $id) {
-    $statement = $pdo->prepare("SELECT opportunities.id, opportunities.name, opportunities.organisation, opportunities.start_datetime, opportunities.end_datetime, opportunities.location, opportunities.capacity, sectors.name AS sector_name, opportunity_types.type AS type_name
+    $statement = $pdo->prepare("SELECT opportunities.id, opportunities.name, opportunities.description, opportunities.organisation, opportunities.start_datetime, opportunities.end_datetime, opportunities.location, opportunities.capacity, opportunities.start_datetime > CURRENT_TIMESTAMP AS is_open, sectors.name AS sector_name, opportunity_types.type AS type_name,
+        (SELECT GROUP_CONCAT(DISTINCT skills.name ORDER BY skills.name SEPARATOR ', ')
+        FROM opportunity_skills
+        JOIN skills ON skills.id = opportunity_skills.skill_id
+        WHERE opportunity_skills.opportunity_id = opportunities.id) AS skills,
+        (SELECT COUNT(*) FROM applications
+        WHERE applications.opportunity_id = opportunities.id
+            AND applications.status IN ('pending', 'accepted')) AS current_applicants
         FROM opportunities
         JOIN opportunity_types ON (opportunities.type_id = opportunity_types.id)
         JOIN sectors ON (opportunities.sector_id = sectors.id)
@@ -47,7 +54,24 @@ function getAllOpportunities($pdo) {
 function getOpportunitiesByFilters($pdo, $filters) {
     $hasMatchingProfile = isset($filters["profile_id"]);
     $hasFeatured = !empty($filters["featured"]);
-    $select = "SELECT opportunities.id, opportunities.name, opportunities.organisation, opportunities.start_datetime, opportunities.end_datetime, opportunities.location, opportunities.capacity, sectors.name AS sector_name, opportunity_types.type AS type_name";
+    $hasApplicationUser = isset($filters["user_id"]);
+    $select = "SELECT opportunities.id, opportunities.name, opportunities.description, opportunities.organisation, opportunities.start_datetime, opportunities.end_datetime, opportunities.location, opportunities.capacity, opportunities.start_datetime > CURRENT_TIMESTAMP AS is_open, sectors.name AS sector_name, opportunity_types.type AS type_name,
+        (SELECT GROUP_CONCAT(DISTINCT skills.name ORDER BY skills.name SEPARATOR ', ')
+        FROM opportunity_skills
+        JOIN skills ON skills.id = opportunity_skills.skill_id
+        WHERE opportunity_skills.opportunity_id = opportunities.id) AS skills,
+        (SELECT COUNT(*) FROM applications
+        WHERE applications.opportunity_id = opportunities.id
+            AND applications.status IN ('pending', 'accepted')) AS current_applicants";
+
+    if ($hasApplicationUser) {
+        $select .= ", EXISTS (
+            SELECT 1
+            FROM applications
+            WHERE applications.opportunity_id = opportunities.id
+                AND applications.user_id = :application_user_id
+        ) AS has_applied";
+    }
 
     if ($hasMatchingProfile) {
         $interestMatch = "EXISTS (
@@ -96,6 +120,10 @@ function getOpportunitiesByFilters($pdo, $filters) {
     ";
     $conditions = [];
     $parameters = [];
+
+    if ($hasApplicationUser) {
+        $parameters["application_user_id"] = $filters["user_id"];
+    }
 
     if ($hasMatchingProfile) {
         $sql .= " CROSS JOIN profiles AS matching_profile";
@@ -201,6 +229,17 @@ function findUserIdByClerkId($pdo, $clerkUserId) {
     return $userId === false ? null : (int) $userId;
 }
 
+function ensureUserIdByClerkId($pdo, $clerkUserId) {
+    $statement = $pdo->prepare(
+        "INSERT INTO users (name, clerk_user_id)
+        VALUES (NULL, :clerk_user_id)
+        ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)"
+    );
+    $statement->execute(["clerk_user_id" => $clerkUserId]);
+
+    return (int) $pdo->lastInsertId();
+}
+
 function findProfileIdByClerkId($pdo, $clerkUserId) {
     $statement = $pdo->prepare(
         "SELECT profiles.id
@@ -214,16 +253,12 @@ function findProfileIdByClerkId($pdo, $clerkUserId) {
     return $profileId === false ? null : (int) $profileId;
 }
 
-function createUser($pdo, $user, $clerkUserId) {
-    $statement = $pdo->prepare(
-        "INSERT INTO users (name, clerk_user_id)
-        VALUES (:name, :clerk_user_id)"
-    );
+function updateUserName($pdo, $userId, $name) {
+    $statement = $pdo->prepare("UPDATE users SET name = :name WHERE id = :id");
     $statement->execute([
-        "name" => $user["name"],
-        "clerk_user_id" => $clerkUserId
+        "name" => $name,
+        "id" => $userId
     ]);
-    return (int) $pdo->lastInsertId();
 }
 
 function createProfile($pdo, $profile) {
@@ -307,8 +342,6 @@ function deleteProfile($pdo, $id) {
 
     $statement = $pdo->prepare("DELETE FROM profiles WHERE id = :id");
     $statement->execute(["id" => $id]);
-    $statement = $pdo->prepare("DELETE FROM users WHERE id = :user_id");
-    $statement->execute(["user_id" => $profile["user_id"]]);
 
     return true;
 }
@@ -351,11 +384,12 @@ function addProfileAvailability($pdo, $profile, $day) {
 
 function createOpportunity($pdo, $opportunity) {
     $statement = $pdo->prepare(
-        "INSERT INTO opportunities (name, organisation, start_datetime, end_datetime, location, capacity, sector_id, type_id)
-        VALUES (:name, :organisation, :start_datetime, :end_datetime, :location, :capacity, :sector_id, :type_id)"
+        "INSERT INTO opportunities (name, description, organisation, start_datetime, end_datetime, location, capacity, sector_id, type_id)
+        VALUES (:name, :description, :organisation, :start_datetime, :end_datetime, :location, :capacity, :sector_id, :type_id)"
     );
     $statement->execute([
-        "name" => $opportunity["name"], 
+        "name" => $opportunity["name"],
+        "description" => $opportunity["description"],
         "organisation" => $opportunity["organisation"], 
         "start_datetime" => $opportunity["start_datetime"], 
         "end_datetime" => $opportunity["end_datetime"], 
@@ -370,11 +404,12 @@ function createOpportunity($pdo, $opportunity) {
 function updateOpportunity($pdo, $opportunity, $id) {
     $statement = $pdo->prepare(
         "UPDATE opportunities 
-        SET name = :name, organisation = :organisation, start_datetime = :start_datetime, end_datetime = :end_datetime, location = :location, capacity = :capacity, sector_id = :sector_id, type_id = :type_id
+        SET name = :name, description = :description, organisation = :organisation, start_datetime = :start_datetime, end_datetime = :end_datetime, location = :location, capacity = :capacity, sector_id = :sector_id, type_id = :type_id
         WHERE id = :id"
     );
     $statement->execute([
-        "name" => $opportunity["name"], 
+        "name" => $opportunity["name"],
+        "description" => $opportunity["description"],
         "organisation" => $opportunity["organisation"], 
         "start_datetime" => $opportunity["start_datetime"], 
         "end_datetime" => $opportunity["end_datetime"], 
@@ -390,4 +425,94 @@ function updateOpportunity($pdo, $opportunity, $id) {
 function deleteOpportunity($pdo, $id) {
     $statement = $pdo->prepare("DELETE FROM opportunities WHERE id = :id");
     $statement->execute(["id" => $id]);
+}
+
+function getCurrentApplicantCount($pdo, $opportunityId) {
+    $statement = $pdo->prepare(
+        "SELECT COUNT(*)
+        FROM applications
+        WHERE opportunity_id = :opportunity_id
+            AND status IN ('pending', 'accepted')"
+    );
+    $statement->execute(["opportunity_id" => $opportunityId]);
+
+    return (int) $statement->fetchColumn();
+}
+
+function createOpportunityApplication($pdo, $clerkUserId, $opportunityId) {
+    $pdo->beginTransaction();
+
+    try {
+        $userId = ensureUserIdByClerkId($pdo, $clerkUserId);
+        $statement = $pdo->prepare(
+            "SELECT id, capacity, start_datetime > CURRENT_TIMESTAMP AS is_upcoming
+            FROM opportunities
+            WHERE id = :id
+            FOR UPDATE"
+        );
+        $statement->execute(["id" => $opportunityId]);
+        $opportunity = $statement->fetch();
+
+        if ($opportunity === false) {
+            throw new ApplicationNotFoundException("Opportunity not found.");
+        }
+        if (!(bool) $opportunity["is_upcoming"]) {
+            throw new ApplicationConflictException(
+                "This opportunity is no longer accepting applications.",
+                "opportunity_closed",
+                ["current_applicants" => getCurrentApplicantCount($pdo, $opportunityId)]
+            );
+        }
+
+        $currentApplicants = getCurrentApplicantCount($pdo, $opportunityId);
+        $statement = $pdo->prepare(
+            "SELECT id
+            FROM applications
+            WHERE opportunity_id = :opportunity_id AND user_id = :user_id"
+        );
+        $statement->execute([
+            "opportunity_id" => $opportunityId,
+            "user_id" => $userId
+        ]);
+        if ($statement->fetchColumn() !== false) {
+            throw new ApplicationConflictException(
+                "You have already applied for this opportunity.",
+                "already_applied",
+                ["current_applicants" => $currentApplicants]
+            );
+        }
+
+        if ($currentApplicants >= (int) $opportunity["capacity"]) {
+            throw new ApplicationConflictException(
+                "This opportunity is full.",
+                "opportunity_full",
+                ["current_applicants" => $currentApplicants]
+            );
+        }
+
+        $statement = $pdo->prepare(
+            "INSERT INTO applications (opportunity_id, user_id)
+            VALUES (:opportunity_id, :user_id)"
+        );
+        $statement->execute([
+            "opportunity_id" => $opportunityId,
+            "user_id" => $userId
+        ]);
+        $applicationId = (int) $pdo->lastInsertId();
+        $currentApplicants++;
+        $pdo->commit();
+
+        return [
+            "id" => $applicationId,
+            "opportunity_id" => (int) $opportunityId,
+            "status" => "pending",
+            "current_applicants" => $currentApplicants,
+            "capacity" => (int) $opportunity["capacity"]
+        ];
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $exception;
+    }
 }

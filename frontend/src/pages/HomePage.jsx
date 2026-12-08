@@ -1,9 +1,13 @@
 import { Link } from 'react-router'
 import OpportunityCard from '../components/OpportunityCard'
 import useApi from '../../hooks/useApi.js'
+import { useUser } from '@clerk/react'
 
 const HomePage = () => {
-    const { data, error, loading, reload } = useApi('/opportunities.php?featured=true')
+    const { isLoaded, isSignedIn } = useUser()
+    const { data, error, loading, reload } = useApi('/opportunities.php?featured=true', {
+        authenticated: isLoaded && isSignedIn,
+    })
     const featuredOpportunities = Array.isArray(data) ? data : []
     const motivationList = [
         {

@@ -2,6 +2,7 @@ CREATE DATABASE IF NOT EXISTS helping_hands;
 USE helping_hands;
 
 DROP TABLE IF EXISTS opportunity_skills;
+DROP TABLE IF EXISTS applications;
 DROP TABLE IF EXISTS profile_availability;
 DROP TABLE IF EXISTS profile_skills;
 DROP TABLE IF EXISTS profile_interests;
@@ -31,7 +32,7 @@ CREATE TABLE skills (
 
 CREATE TABLE users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
+    name VARCHAR(255) NULL,
     email VARCHAR(255) NULL UNIQUE,
     clerk_user_id VARCHAR(255) NULL UNIQUE
 );
@@ -49,6 +50,7 @@ CREATE TABLE profiles (
 CREATE TABLE opportunities (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
     organisation VARCHAR(255) NOT NULL,
     location VARCHAR(255) NOT NULL,
     start_datetime DATETIME NOT NULL,
@@ -58,6 +60,18 @@ CREATE TABLE opportunities (
     type_id BIGINT NOT NULL,
     FOREIGN KEY (sector_id) REFERENCES sectors(id),
     FOREIGN KEY (type_id) REFERENCES opportunity_types(id)
+);
+
+CREATE TABLE applications (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    opportunity_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    status ENUM('pending', 'accepted', 'rejected') NOT NULL DEFAULT 'pending',
+    applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY applications_opportunity_user_unique (opportunity_id, user_id),
+    INDEX applications_opportunity_status_index (opportunity_id, status),
+    FOREIGN KEY (opportunity_id) REFERENCES opportunities(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE profile_interests (

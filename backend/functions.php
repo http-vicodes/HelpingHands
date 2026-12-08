@@ -1,6 +1,18 @@
 <?php
 // Application logic: rules and calculations. No HTML, and no stored data.
 
+class ApplicationNotFoundException extends RuntimeException {}
+class ApplicationConflictException extends RuntimeException {
+    public $errorCode;
+    public $details;
+
+    public function __construct($message, $errorCode, $details = []) {
+        parent::__construct($message);
+        $this->errorCode = $errorCode;
+        $this->details = $details;
+    }
+}
+
 function sendCorsHeaders() {
     $origin = $_SERVER["HTTP_ORIGIN"] ?? "";
     $configuredOrigins = $_ENV["HELPING_HANDS_ALLOWED_ORIGINS"]
@@ -49,6 +61,14 @@ function validateOpportunity($input, $pdo) {
     if ($name === "" || mb_strlen($name) > 100) {
         $errors["name"] = "Name is required and must be less than 100 characters";
     }
+    if (
+        !isset($input["description"]) ||
+        !is_string($input["description"]) ||
+        trim($input["description"]) === "" ||
+        mb_strlen($input["description"]) > 5000
+    ) {
+        $errors["description"] = "Description is required and must be no more than 5000 characters";
+    }
     if (!isset($input["organisation"]) || !is_string($input["organisation"]) || trim($input["organisation"]) === "") {
         $errors["organisation"] = "Organisation is required";
     }
@@ -69,6 +89,17 @@ function validateOpportunity($input, $pdo) {
     }
     if (!isset($input["type_id"]) || !is_numeric($input["type_id"])) {
         $errors["type_id"] = "Type ID is required and must be a number";
+    }
+
+    return $errors;
+}
+
+function validateApplication($input) {
+    $errors = [];
+    $opportunityId = $input["opportunity_id"] ?? null;
+
+    if (filter_var($opportunityId, FILTER_VALIDATE_INT) === false || (int) $opportunityId < 1) {
+        $errors["opportunity_id"] = "A valid opportunity ID is required";
     }
 
     return $errors;

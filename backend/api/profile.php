@@ -47,21 +47,15 @@ try {
                 $statusCode = 400;
                 $data = ["error" => "Validation failed", "details" => $errors];
             } else {
-                $userId = findUserIdByClerkId($pdo, $clerkUserId);
                 $pdo->beginTransaction();
-                if ($userId === null) {
-                    $userId = createUser(
-                        $pdo,
-                        ["name" => trim($input["name"])],
-                        $clerkUserId
-                    );
-                }
+                $userId = ensureUserIdByClerkId($pdo, $clerkUserId);
 
                 $existingProfileId = findProfileIdByClerkId($pdo, $clerkUserId);
                 if ($existingProfileId !== null) {
                     $pdo->commit();
                     $data = getProfileForEdit($pdo, $existingProfileId);
                 } else {
+                    updateUserName($pdo, $userId, trim($input["name"]));
                     $profile = [
                         "location" => trim($input["location"]),
                         "university" => isset($input["university"]) && trim($input["university"]) !== ""

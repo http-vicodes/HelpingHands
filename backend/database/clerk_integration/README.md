@@ -45,11 +45,11 @@ continues to manage sign-in and the account email.
 
    It must be reachable at the URL configured in `frontend/config.js`.
 
-The API looks up each user's profile by the verified Clerk subject (`sub`) in
-the session token. Creating a profile creates a database user linked to that
-Clerk ID; subsequent reads, updates, deletes, and matching use the same ID.
-Email remains managed by Clerk and is displayed from the signed-in Clerk
-session rather than copied into the HelpingHands database.
+The API looks up each account by the verified Clerk subject (`sub`) in the
+session token. Creating a profile or applying for an opportunity creates a
+database user linked to that Clerk ID; a user record can exist without a
+volunteer profile. Email remains managed by Clerk and is displayed from the
+signed-in Clerk session rather than copied into the HelpingHands database.
 
 Clerk `unsafeMetadata` remains a user-editable display preference. The PHP API
 does not use it to grant permissions. Charity organisation profiles and

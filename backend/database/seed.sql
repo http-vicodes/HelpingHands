@@ -70,17 +70,17 @@ INSERT INTO skills (id, name, sector_id) VALUES
 -- Opportunities
 
 INSERT INTO opportunities
-    (id, name, organisation, location, start_datetime, end_datetime, capacity, sector_id, type_id)
+    (id, name, description, organisation, location, start_datetime, end_datetime, capacity, sector_id, type_id)
 VALUES
-    (1, 'Leazes Park Clean-Up',      'Green Spaces Newcastle', 'Newcastle',     '2026-12-05 10:00:00', '2026-12-05 13:00:00', 18, 1, 1),
-    (2, 'Riverside Tree Planting',   'Wear Valley Greens',     'Sunderland',    '2026-12-12 10:00:00', '2026-12-12 14:00:00', 15, 1, 1),
-    (3, 'Food Bank Sorting Shift',   'Tyne Food Share',        'Gateshead',     '2026-12-01 09:30:00', '2026-12-01 12:30:00',  9, 3, 2),
-    (4, 'Charity Fun Run Marshal',   'Run4Health North',       'Newcastle',     '2026-12-13 08:00:00', '2026-12-13 12:00:00', 24, 6, 1),
-    (5, 'Homework Club Helper',      'Eastside Youth Hub',     'Newcastle',     '2026-12-02 16:00:00', '2026-12-02 18:00:00',  5, 2, 2),
-    (6, 'Weekend Dog Walking',       'Paws North Rescue',      'Sunderland',    '2026-12-06 11:00:00', '2026-12-06 13:00:00',  7, 4, 2),
-    (7, 'Online Reading Buddy',      'Bright Pages Literacy',  'Online',        '2026-12-03 18:00:00', '2026-12-03 19:00:00', 10, 2, 3),
-    (8, 'Care Home Tea Afternoon',   'Silver Threads Care',    'Durham',        '2026-12-10 14:00:00', '2026-12-10 16:00:00',  6, 5, 1),
-    (9, 'Autumn Beach Clean',        'Coastal Care North',     'South Shields', '2026-11-08 10:00:00', '2026-11-08 12:00:00', 12, 1, 1);
+    (1, 'Leazes Park Clean-Up', 'Join the Green Spaces Newcastle team to collect litter, clear leaves from paths and tidy the flower beds around the lake. Gloves, bags and litter pickers are provided. Wear old clothes and comfortable shoes.', 'Green Spaces Newcastle', 'Newcastle', '2026-12-05 10:00:00', '2026-12-05 13:00:00', 18, 1, 1),
+    (2, 'Riverside Tree Planting', 'Help plant native trees along the Wear to improve local habitats and reduce riverbank erosion. Tools and a short safety briefing are provided. Bring sturdy footwear and clothes suitable for outdoor work.', 'Wear Valley Greens', 'Sunderland', '2026-12-12 10:00:00', '2026-12-12 14:00:00', 15, 1, 1),
+    (3, 'Food Bank Sorting Shift', 'Sort donated food, check dates and prepare parcels for local households. A coordinator will show you the process, and no previous experience is needed. Please wear comfortable clothes suitable for light lifting.', 'Tyne Food Share', 'Gateshead', '2026-12-01 09:30:00', '2026-12-01 12:30:00', 9, 3, 2),
+    (4, 'Charity Fun Run Marshal', 'Welcome runners, direct participants around the course and help keep the event safe and cheerful. A course briefing and high-visibility vest are provided. Please be prepared to stand outdoors for the event.', 'Run4Health North', 'Newcastle', '2026-12-13 08:00:00', '2026-12-13 12:00:00', 24, 6, 1),
+    (5, 'Homework Club Helper', 'Support school-age pupils with reading, homework and revision in a friendly after-school club. Staff are always present and will pair you with activities suited to your confidence and subject knowledge.', 'Eastside Youth Hub', 'Newcastle', '2026-12-02 16:00:00', '2026-12-02 18:00:00', 5, 2, 2),
+    (6, 'Weekend Dog Walking', 'Take shelter dogs for a supervised walk and help them get the exercise and social contact they need. The rescue team provides an introduction to each dog and guidance on handling. Wear weather-appropriate clothes.', 'Paws North Rescue', 'Sunderland', '2026-12-06 11:00:00', '2026-12-06 13:00:00', 7, 4, 2),
+    (7, 'Online Reading Buddy', 'Meet a young reader online for a relaxed one-to-one reading session. Help them practise reading aloud and build confidence. Session materials and safeguarding guidance are provided before your first meeting.', 'Bright Pages Literacy', 'Online', '2026-12-03 18:00:00', '2026-12-03 19:00:00', 10, 2, 3),
+    (8, 'Care Home Tea Afternoon', 'Spend an afternoon chatting with residents, serving refreshments and helping with light activity-table tasks. Care-home staff will be on hand throughout, and no care experience is required.', 'Silver Threads Care', 'Durham', '2026-12-10 14:00:00', '2026-12-10 16:00:00', 6, 5, 1),
+    (9, 'Autumn Beach Clean', 'Work with Coastal Care North to remove litter from the shoreline and record the types of waste collected. Bags, gloves and a safety briefing are provided. Meet at the main promenade entrance.', 'Coastal Care North', 'South Shields', '2026-11-08 10:00:00', '2026-11-08 12:00:00', 12, 1, 1);
 
 -- skills each opportunity wants
 

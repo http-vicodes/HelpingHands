@@ -23,6 +23,14 @@ try {
     if ($method === "GET") {
         $filters = [];
         $filterErrors = [];
+        $identity = null;
+        if (getAuthorizationHeader() !== "") {
+            $identity = authenticateClerkRequest();
+            $userId = findUserIdByClerkId($pdo, $identity["clerk_user_id"]);
+            if ($userId !== null) {
+                $filters["user_id"] = $userId;
+            }
+        }
 
         if (isset($_GET["search"])) {
             if (!is_string($_GET["search"])) {
@@ -80,7 +88,9 @@ try {
             if (!is_string($_GET["best_matches"]) || !in_array($_GET["best_matches"], ["true", "false"], true)) {
                 $filterErrors["best_matches"] = "Best matches must be true or false";
             } elseif ($_GET["best_matches"] === "true") {
-                $identity = authenticateClerkRequest();
+                if ($identity === null) {
+                    $identity = authenticateClerkRequest();
+                }
                 $profileId = findProfileIdByClerkId($pdo, $identity["clerk_user_id"]);
                 if ($profileId === null) {
                     $profileNotFound = true;

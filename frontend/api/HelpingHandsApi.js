@@ -2,12 +2,13 @@ import { API_URL } from '../config.js'
 
 // An error from the API, or from trying to reach it
 // status is the HTTP status coded, or 0 if there was no response at all.
-// details holds the messages for each field that failed validation
+// details holds validation errors or additional context from the API.
 export class ApiError extends Error {
-    constructor(message, status, details) {
+    constructor(message, status, details, code) {
         super(message)
         this.status = status
         this.details = details
+        this.code = code
     }
 }
 
@@ -40,6 +41,7 @@ export async function request(path, options = {}) {
             body?.error ?? `The server replied with status ${response.status}.`,
             response.status,
             body?.details,
+            body?.code,
         )
     }
     if (body === null) {
@@ -96,4 +98,20 @@ export function updateOpportunity(id, opportunity) {
 
 export function deleteOpportunity(id) {
     return request(`/opportunities.php?id=${id}`, {method: 'DELETE'})
+}
+
+export async function createApplication(opportunityId, getToken) {
+    const token = await getToken()
+    if (!token) {
+        throw new ApiError('Please sign in to apply for an opportunity.', 401)
+    }
+
+    return request('/applications.php', {
+        method: 'POST',
+        headers: {
+            ...JSON_HEADERS,
+            Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ opportunity_id: opportunityId }),
+    })
 }

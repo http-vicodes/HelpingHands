@@ -24,7 +24,9 @@ const FindOpportunities = () => {
     }
     const queryString = requestParams.toString()
     const requestPath = `/opportunities.php${queryString ? `?${queryString}` : ''}`
-    const { data, error, loading, reload } = useApi(requestPath, { authenticated: showBestMatches })
+    const { data, error, loading, reload } = useApi(requestPath, {
+        authenticated: showBestMatches || Boolean(isSignedIn),
+    })
     const opportunities = Array.isArray(data) ? data : []
     const displayedOpportunities = hideFull
         ? opportunities.filter((opportunity) => Number(opportunity.capacity) > 0)
