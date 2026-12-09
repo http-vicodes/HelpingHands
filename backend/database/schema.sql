@@ -7,6 +7,7 @@ DROP TABLE IF EXISTS profile_availability;
 DROP TABLE IF EXISTS profile_skills;
 DROP TABLE IF EXISTS profile_interests;
 DROP TABLE IF EXISTS opportunities;
+DROP TABLE IF EXISTS organisations;
 DROP TABLE IF EXISTS profiles;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS skills;
@@ -37,6 +38,15 @@ CREATE TABLE users (
     clerk_user_id VARCHAR(255) NULL UNIQUE
 );
 
+CREATE TABLE organisations (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    owner_user_id BIGINT NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    description TEXT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 CREATE TABLE profiles (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     location VARCHAR(255) NOT NULL,
@@ -56,8 +66,10 @@ CREATE TABLE opportunities (
     start_datetime DATETIME NOT NULL,
     end_datetime DATETIME NOT NULL,
     capacity INT NOT NULL CHECK (capacity >= 0),
+    organisation_id BIGINT NULL,
     sector_id BIGINT NOT NULL,
     type_id BIGINT NOT NULL,
+    FOREIGN KEY (organisation_id) REFERENCES organisations(id) ON DELETE SET NULL,
     FOREIGN KEY (sector_id) REFERENCES sectors(id),
     FOREIGN KEY (type_id) REFERENCES opportunity_types(id)
 );
@@ -66,8 +78,11 @@ CREATE TABLE applications (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     opportunity_id BIGINT NOT NULL,
     user_id BIGINT NOT NULL,
+    applicant_name VARCHAR(255) NULL,
     status ENUM('pending', 'accepted', 'rejected') NOT NULL DEFAULT 'pending',
     applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    hours_volunteered DECIMAL(6,2) NOT NULL DEFAULT 0.00,
+    hours_confirmed_at DATETIME NULL,
     UNIQUE KEY applications_opportunity_user_unique (opportunity_id, user_id),
     INDEX applications_opportunity_status_index (opportunity_id, status),
     FOREIGN KEY (opportunity_id) REFERENCES opportunities(id) ON DELETE CASCADE,

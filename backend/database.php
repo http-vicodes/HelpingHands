@@ -29,7 +29,7 @@ function getDBConnection() {
 //Lookup functions to read data from the database
 
 function getOpportunityById($pdo, $id) {
-    $statement = $pdo->prepare("SELECT opportunities.id, opportunities.name, opportunities.description, opportunities.organisation, opportunities.start_datetime, opportunities.end_datetime, opportunities.location, opportunities.capacity, opportunities.start_datetime > CURRENT_TIMESTAMP AS is_open, sectors.name AS sector_name, opportunity_types.type AS type_name,
+    $statement = $pdo->prepare("SELECT opportunities.id, opportunities.name, opportunities.description, opportunities.organisation, opportunities.organisation_id, opportunities.start_datetime, opportunities.end_datetime, opportunities.location, opportunities.capacity, opportunities.start_datetime > CURRENT_TIMESTAMP AS is_open, sectors.name AS sector_name, opportunity_types.type AS type_name,
         (SELECT GROUP_CONCAT(DISTINCT skills.name ORDER BY skills.name SEPARATOR ', ')
         FROM opportunity_skills
         JOIN skills ON skills.id = opportunity_skills.skill_id
@@ -219,6 +219,130 @@ function getAllOpportunityTypes($pdo) {
     return $statement->fetchAll();
 }
 
+function getOrganisationByClerkUserId($pdo, $clerkUserId) {
+    $statement = $pdo->prepare(
+        "SELECT organisations.id, organisations.owner_user_id, organisations.name, organisations.description
+        FROM organisations
+        JOIN users ON users.id = organisations.owner_user_id
+        WHERE users.clerk_user_id = :clerk_user_id"
+    );
+    $statement->execute(["clerk_user_id" => $clerkUserId]);
+    $organisation = $statement->fetch();
+
+    return $organisation === false ? null : $organisation;
+}
+
+function createOrganisation($pdo, $clerkUserId, $name, $description) {
+    $userId = ensureUserIdByClerkId($pdo, $clerkUserId);
+    $statement = $pdo->prepare(
+        "INSERT INTO organisations (owner_user_id, name, description)
+        VALUES (:owner_user_id, :name, :description)"
+    );
+    $statement->execute([
+        "owner_user_id" => $userId,
+        "name" => $name,
+        "description" => $description !== "" ? $description : null
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
+
+function getOrganiserOpportunities($pdo, $organisationId) {
+    $statement = $pdo->prepare(
+        "SELECT opportunities.id, opportunities.name, opportunities.description, opportunities.organisation,
+            opportunities.organisation_id, opportunities.start_datetime, opportunities.end_datetime,
+            opportunities.location, opportunities.capacity, opportunities.sector_id, opportunities.type_id,
+            sectors.name AS sector_name, opportunity_types.type AS type_name,
+            (SELECT GROUP_CONCAT(DISTINCT skills.name ORDER BY skills.name SEPARATOR ', ')
+                FROM opportunity_skills
+                JOIN skills ON skills.id = opportunity_skills.skill_id
+                WHERE opportunity_skills.opportunity_id = opportunities.id) AS skills,
+            (SELECT GROUP_CONCAT(opportunity_skills.skill_id ORDER BY opportunity_skills.skill_id)
+                FROM opportunity_skills
+                WHERE opportunity_skills.opportunity_id = opportunities.id) AS skill_ids,
+            (SELECT COUNT(*) FROM applications
+                WHERE applications.opportunity_id = opportunities.id
+                    AND applications.status IN ('pending', 'accepted')) AS applicant_count,
+            (SELECT COUNT(*) FROM applications
+                WHERE applications.opportunity_id = opportunities.id) AS total_applications,
+            (SELECT COUNT(*) FROM applications
+                WHERE applications.opportunity_id = opportunities.id
+                    AND applications.status = 'pending') AS pending_count,
+            (SELECT COUNT(*) FROM applications
+                WHERE applications.opportunity_id = opportunities.id
+                    AND applications.status = 'accepted') AS volunteers_booked,
+            (SELECT COALESCE(SUM(applications.hours_volunteered), 0)
+                FROM applications
+                WHERE applications.opportunity_id = opportunities.id
+                    AND applications.hours_confirmed_at IS NOT NULL) AS hours_volunteered
+        FROM opportunities
+        JOIN sectors ON sectors.id = opportunities.sector_id
+        JOIN opportunity_types ON opportunity_types.id = opportunities.type_id
+        WHERE opportunities.organisation_id = :organisation_id
+        ORDER BY opportunities.start_datetime"
+    );
+    $statement->execute(["organisation_id" => $organisationId]);
+
+    return $statement->fetchAll();
+}
+
+function getOrganiserDashboardSummary($pdo, $organisationId) {
+    $statement = $pdo->prepare(
+        "SELECT
+            (SELECT COUNT(*) FROM opportunities
+                WHERE organisation_id = :opportunity_organisation_id) AS opportunities_posted,
+            (SELECT COUNT(*) FROM applications
+                JOIN opportunities ON opportunities.id = applications.opportunity_id
+                WHERE opportunities.organisation_id = :pending_organisation_id
+                    AND applications.status = 'pending') AS applications_to_review,
+            (SELECT COUNT(*) FROM applications
+                JOIN opportunities ON opportunities.id = applications.opportunity_id
+                WHERE opportunities.organisation_id = :accepted_organisation_id
+                    AND applications.status = 'accepted') AS volunteers_booked,
+            (SELECT COALESCE(SUM(applications.hours_volunteered), 0)
+                FROM applications
+                JOIN opportunities ON opportunities.id = applications.opportunity_id
+                WHERE opportunities.organisation_id = :hours_organisation_id
+                    AND applications.hours_confirmed_at IS NOT NULL) AS hours_volunteered"
+    );
+    $statement->execute([
+        "opportunity_organisation_id" => $organisationId,
+        "pending_organisation_id" => $organisationId,
+        "accepted_organisation_id" => $organisationId,
+        "hours_organisation_id" => $organisationId
+    ]);
+
+    return $statement->fetch();
+}
+
+function getOrganiserApplicants($pdo, $organisationId, $opportunityId) {
+    $statement = $pdo->prepare(
+        "SELECT applications.id AS application_id, applications.status, applications.applied_at,
+            applications.hours_volunteered, applications.hours_confirmed_at,
+            COALESCE(applications.applicant_name, users.name) AS name,
+            TIMESTAMPDIFF(MINUTE, opportunities.start_datetime, opportunities.end_datetime) / 60 AS scheduled_hours,
+            profiles.location,
+            (SELECT GROUP_CONCAT(DISTINCT skills.name ORDER BY skills.name SEPARATOR ', ')
+                FROM profile_skills
+                JOIN skills ON skills.id = profile_skills.skill_id
+                WHERE profile_skills.profile_id = profiles.id) AS skills,
+            opportunities.start_datetime, opportunities.end_datetime
+        FROM applications
+        JOIN opportunities ON opportunities.id = applications.opportunity_id
+        JOIN users ON users.id = applications.user_id
+        LEFT JOIN profiles ON profiles.user_id = users.id
+        WHERE opportunities.organisation_id = :organisation_id
+            AND opportunities.id = :opportunity_id
+        ORDER BY applications.applied_at"
+    );
+    $statement->execute([
+        "organisation_id" => $organisationId,
+        "opportunity_id" => $opportunityId
+    ]);
+
+    return $statement->fetchAll();
+}
+
 // function to create, update and  delete data from the database
 
 function findUserIdByClerkId($pdo, $clerkUserId) {
@@ -384,13 +508,14 @@ function addProfileAvailability($pdo, $profile, $day) {
 
 function createOpportunity($pdo, $opportunity) {
     $statement = $pdo->prepare(
-        "INSERT INTO opportunities (name, description, organisation, start_datetime, end_datetime, location, capacity, sector_id, type_id)
-        VALUES (:name, :description, :organisation, :start_datetime, :end_datetime, :location, :capacity, :sector_id, :type_id)"
+        "INSERT INTO opportunities (name, description, organisation, organisation_id, start_datetime, end_datetime, location, capacity, sector_id, type_id)
+        VALUES (:name, :description, :organisation, :organisation_id, :start_datetime, :end_datetime, :location, :capacity, :sector_id, :type_id)"
     );
     $statement->execute([
         "name" => $opportunity["name"],
         "description" => $opportunity["description"],
-        "organisation" => $opportunity["organisation"], 
+        "organisation" => $opportunity["organisation"],
+        "organisation_id" => $opportunity["organisation_id"],
         "start_datetime" => $opportunity["start_datetime"], 
         "end_datetime" => $opportunity["end_datetime"], 
         "location" => $opportunity["location"], 
@@ -398,33 +523,202 @@ function createOpportunity($pdo, $opportunity) {
         "sector_id" => $opportunity["sector_id"], 
         "type_id" => $opportunity["type_id"]
     ]);
-    return (int) $pdo->lastInsertId();
+    $opportunityId = (int) $pdo->lastInsertId();
+    replaceOpportunitySkills($pdo, $opportunityId, $opportunity["skills"] ?? []);
+
+    return $opportunityId;
 }
 
-function updateOpportunity($pdo, $opportunity, $id) {
+function updateOpportunity($pdo, $id, $opportunity, $organisationId) {
+    $lock = $pdo->prepare(
+        "SELECT id
+        FROM opportunities
+        WHERE id = :id AND organisation_id = :organisation_id
+        FOR UPDATE"
+    );
+    $lock->execute([
+        "id" => $id,
+        "organisation_id" => $organisationId
+    ]);
+    if ($lock->fetchColumn() === false) {
+        throw new ApplicationNotFoundException("Opportunity not found.");
+    }
+    if ((int) $opportunity["capacity"] < getCurrentApplicantCount($pdo, $id)) {
+        throw new ApplicationConflictException(
+            "Capacity cannot be lower than the current applicant count.",
+            "capacity_below_applicants"
+        );
+    }
+
     $statement = $pdo->prepare(
         "UPDATE opportunities 
-        SET name = :name, description = :description, organisation = :organisation, start_datetime = :start_datetime, end_datetime = :end_datetime, location = :location, capacity = :capacity, sector_id = :sector_id, type_id = :type_id
-        WHERE id = :id"
+        SET name = :name, description = :description, organisation = :organisation, start_datetime = :start_datetime,
+            end_datetime = :end_datetime, location = :location, capacity = :capacity, sector_id = :sector_id,
+            type_id = :type_id
+        WHERE id = :id AND organisation_id = :organisation_id"
     );
     $statement->execute([
         "name" => $opportunity["name"],
         "description" => $opportunity["description"],
-        "organisation" => $opportunity["organisation"], 
+        "organisation" => $opportunity["organisation"],
         "start_datetime" => $opportunity["start_datetime"], 
         "end_datetime" => $opportunity["end_datetime"], 
         "location" => $opportunity["location"], 
         "capacity" => $opportunity["capacity"], 
         "sector_id" => $opportunity["sector_id"], 
         "type_id" => $opportunity["type_id"],
-        "id" => $id
+        "id" => $id,
+        "organisation_id" => $organisationId
     ]);
 
+    replaceOpportunitySkills($pdo, $id, $opportunity["skills"] ?? []);
 }
 
-function deleteOpportunity($pdo, $id) {
-    $statement = $pdo->prepare("DELETE FROM opportunities WHERE id = :id");
-    $statement->execute(["id" => $id]);
+function replaceOpportunitySkills($pdo, $opportunityId, $skillIds) {
+    $statement = $pdo->prepare("DELETE FROM opportunity_skills WHERE opportunity_id = :opportunity_id");
+    $statement->execute(["opportunity_id" => $opportunityId]);
+    $statement = $pdo->prepare(
+        "INSERT INTO opportunity_skills (opportunity_id, skill_id)
+        VALUES (:opportunity_id, :skill_id)"
+    );
+    foreach (array_unique($skillIds) as $skillId) {
+        $statement->execute([
+            "opportunity_id" => $opportunityId,
+            "skill_id" => $skillId
+        ]);
+    }
+}
+
+function deleteOpportunity($pdo, $id, $organisationId) {
+    $pdo->beginTransaction();
+    try {
+        $statement = $pdo->prepare(
+            "SELECT id
+            FROM opportunities
+            WHERE id = :id AND organisation_id = :organisation_id
+            FOR UPDATE"
+        );
+        $statement->execute([
+            "id" => $id,
+            "organisation_id" => $organisationId
+        ]);
+        if ($statement->fetchColumn() === false || getApplicationHistoryCount($pdo, $id) > 0) {
+            $pdo->rollBack();
+            return false;
+        }
+
+        $statement = $pdo->prepare("DELETE FROM opportunity_skills WHERE opportunity_id = :id");
+        $statement->execute(["id" => $id]);
+        $statement = $pdo->prepare("DELETE FROM opportunities WHERE id = :id");
+        $statement->execute(["id" => $id]);
+        $pdo->commit();
+
+        return true;
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $exception;
+    }
+}
+
+function getApplicationHistoryCount($pdo, $opportunityId) {
+    $statement = $pdo->prepare(
+        "SELECT COUNT(*) FROM applications WHERE opportunity_id = :opportunity_id"
+    );
+    $statement->execute(["opportunity_id" => $opportunityId]);
+
+    return (int) $statement->fetchColumn();
+}
+
+function reviewOrganiserApplication($pdo, $organisationId, $applicationId, $status) {
+    $statement = $pdo->prepare(
+        "UPDATE applications
+        JOIN opportunities ON opportunities.id = applications.opportunity_id
+        SET applications.status = :status
+        WHERE applications.id = :application_id
+            AND opportunities.organisation_id = :organisation_id
+            AND applications.status = 'pending'"
+    );
+    $statement->execute([
+        "status" => $status,
+        "application_id" => $applicationId,
+        "organisation_id" => $organisationId
+    ]);
+
+    if ($statement->rowCount() === 0) {
+        $check = $pdo->prepare(
+            "SELECT applications.status
+            FROM applications
+            JOIN opportunities ON opportunities.id = applications.opportunity_id
+            WHERE applications.id = :application_id
+                AND opportunities.organisation_id = :organisation_id"
+        );
+        $check->execute([
+            "application_id" => $applicationId,
+            "organisation_id" => $organisationId
+        ]);
+        if ($check->fetchColumn() === false) {
+            throw new ApplicationNotFoundException("Application not found.");
+        }
+        throw new ApplicationConflictException(
+            "Only pending applications can be reviewed.",
+            "application_already_reviewed"
+        );
+    }
+}
+
+function confirmOrganiserApplicationHours($pdo, $organisationId, $applicationId, $hours) {
+    $statement = $pdo->prepare(
+        "UPDATE applications
+        JOIN opportunities ON opportunities.id = applications.opportunity_id
+        SET applications.hours_volunteered = :hours,
+            applications.hours_confirmed_at = CURRENT_TIMESTAMP
+        WHERE applications.id = :application_id
+            AND opportunities.organisation_id = :organisation_id
+            AND applications.status = 'accepted'
+            AND opportunities.end_datetime <= CURRENT_TIMESTAMP
+            AND applications.hours_confirmed_at IS NULL"
+    );
+    $statement->execute([
+        "hours" => round($hours, 2),
+        "application_id" => $applicationId,
+        "organisation_id" => $organisationId
+    ]);
+
+    if ($statement->rowCount() === 0) {
+        $check = $pdo->prepare(
+            "SELECT applications.status, applications.hours_confirmed_at, opportunities.end_datetime
+            FROM applications
+            JOIN opportunities ON opportunities.id = applications.opportunity_id
+            WHERE applications.id = :application_id
+                AND opportunities.organisation_id = :organisation_id"
+        );
+        $check->execute([
+            "application_id" => $applicationId,
+            "organisation_id" => $organisationId
+        ]);
+        $application = $check->fetch();
+        if ($application === false) {
+            throw new ApplicationNotFoundException("Application not found.");
+        }
+        if ($application["hours_confirmed_at"] !== null) {
+            throw new ApplicationConflictException(
+                "Hours have already been confirmed for this volunteer.",
+                "hours_already_confirmed"
+            );
+        }
+        if ($application["status"] !== "accepted") {
+            throw new ApplicationConflictException(
+                "Only accepted volunteers can have hours confirmed.",
+                "application_not_accepted"
+            );
+        }
+        throw new ApplicationConflictException(
+            "Hours can only be confirmed after the opportunity has ended.",
+            "opportunity_not_completed"
+        );
+    }
 }
 
 function getCurrentApplicantCount($pdo, $opportunityId) {
@@ -439,7 +733,7 @@ function getCurrentApplicantCount($pdo, $opportunityId) {
     return (int) $statement->fetchColumn();
 }
 
-function createOpportunityApplication($pdo, $clerkUserId, $opportunityId) {
+function createOpportunityApplication($pdo, $clerkUserId, $opportunityId, $applicantName = null) {
     $pdo->beginTransaction();
 
     try {
@@ -491,12 +785,13 @@ function createOpportunityApplication($pdo, $clerkUserId, $opportunityId) {
         }
 
         $statement = $pdo->prepare(
-            "INSERT INTO applications (opportunity_id, user_id)
-            VALUES (:opportunity_id, :user_id)"
+            "INSERT INTO applications (opportunity_id, user_id, applicant_name)
+            VALUES (:opportunity_id, :user_id, :applicant_name)"
         );
         $statement->execute([
             "opportunity_id" => $opportunityId,
-            "user_id" => $userId
+            "user_id" => $userId,
+            "applicant_name" => $applicantName !== "" ? $applicantName : null
         ]);
         $applicationId = (int) $pdo->lastInsertId();
         $currentApplicants++;

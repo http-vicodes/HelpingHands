@@ -52,10 +52,10 @@ export async function request(path, options = {}) {
 
 const JSON_HEADERS = { 'Content-Type': 'application/json'}
 
-async function authenticatedProfileRequest(path, method, profile, getToken) {
+async function authenticatedRequest(path, method, payload, getToken, signInMessage) {
     const token = await getToken()
     if (!token) {
-        throw new ApiError('Please sign in to manage your profile.', 401)
+        throw new ApiError(signInMessage, 401)
     }
 
     return request(path, {
@@ -64,43 +64,59 @@ async function authenticatedProfileRequest(path, method, profile, getToken) {
             ...JSON_HEADERS,
             Authorization: `Bearer ${token}`,
         },
-        ...(profile ? { body: JSON.stringify(profile) } : {}),
+        ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
     })
 }
 
 export function createProfile(profile, getToken) {
-    return authenticatedProfileRequest('/profile.php', 'POST', profile, getToken)
+    return authenticatedRequest('/profile.php', 'POST', profile, getToken, 'Please sign in to manage your profile.')
 }
 
 export function updateProfile(profile, getToken) {
-    return authenticatedProfileRequest('/profile.php', 'PUT', profile, getToken)
+    return authenticatedRequest('/profile.php', 'PUT', profile, getToken, 'Please sign in to manage your profile.')
 }
 
 export function deleteProfile(getToken) {
-    return authenticatedProfileRequest('/profile.php', 'DELETE', null, getToken)
+    return authenticatedRequest('/profile.php', 'DELETE', undefined, getToken, 'Please sign in to manage your profile.')
 }
 
-export function createOpportunity(opportunity) {
-    return request('/opportunities.php', {
-        method: 'POST',
-        headers: JSON_HEADERS,
-        body: JSON.stringify(opportunity)
-    })
+export function createOrganisation(organisation, getToken) {
+    return authenticatedRequest('/organiser.php', 'POST', organisation, getToken, 'Please sign in to set up your organisation.')
 }
 
-export function updateOpportunity(id, opportunity) {
-    return request(`/opportunities.php?id=${id}`, {
-        method: 'PUT',
-        headers: JSON_HEADERS,
-        body: JSON.stringify(opportunity)
-    })
+export function createOpportunity(opportunity, getToken) {
+    return authenticatedRequest('/opportunities.php', 'POST', opportunity, getToken, 'Please sign in to post an opportunity.')
 }
 
-export function deleteOpportunity(id) {
-    return request(`/opportunities.php?id=${id}`, {method: 'DELETE'})
+export function updateOpportunity(id, opportunity, getToken) {
+    return authenticatedRequest(`/opportunities.php?id=${id}`, 'PUT', opportunity, getToken, 'Please sign in to manage opportunities.')
 }
 
-export async function createApplication(opportunityId, getToken) {
+export function deleteOpportunity(id, getToken) {
+    return authenticatedRequest(`/opportunities.php?id=${id}`, 'DELETE', undefined, getToken, 'Please sign in to manage opportunities.')
+}
+
+export function reviewApplication(id, status, getToken) {
+    return authenticatedRequest(
+        `/applications.php?id=${id}`,
+        'PUT',
+        { status },
+        getToken,
+        'Please sign in to review applications.',
+    )
+}
+
+export function confirmApplicationHours(id, hours, getToken) {
+    return authenticatedRequest(
+        `/applications.php?id=${id}`,
+        'PUT',
+        { action: 'confirm_hours', hours },
+        getToken,
+        'Please sign in to confirm volunteer hours.',
+    )
+}
+
+export async function createApplication(opportunityId, getToken, applicantName = '') {
     const token = await getToken()
     if (!token) {
         throw new ApiError('Please sign in to apply for an opportunity.', 401)
@@ -112,6 +128,6 @@ export async function createApplication(opportunityId, getToken) {
             ...JSON_HEADERS,
             Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ opportunity_id: opportunityId }),
+        body: JSON.stringify({ opportunity_id: opportunityId, applicant_name: applicantName }),
     })
 }

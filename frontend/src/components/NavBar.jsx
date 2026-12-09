@@ -7,6 +7,7 @@ const NavBar = () => {
     const { signOut } = useClerk()
     const navigate = useNavigate()
     const isStudent = isSignedIn && user?.unsafeMetadata?.accountType === 'student'
+    const isCharity = isSignedIn && user?.unsafeMetadata?.accountType === 'charity'
 
     async function handleSignOut() {
         navigate('/', { replace: true })
@@ -23,6 +24,14 @@ const NavBar = () => {
             {isStudent && <NavLink to="/dashboard" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">My Dashboard</NavLink>}
             {isStudent && <NavLink to="/calendar" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">Calendar</NavLink>}
             {isStudent && <NavLink to="/profile" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">My Profile</NavLink>}
+            {isCharity && (
+                <NavLink
+                    className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}
+                    to="/organiser-dashboard"
+                >
+                    Organiser Dashboard
+                </NavLink>
+            )}
             {
                 isLoaded && (
                     isSignedIn

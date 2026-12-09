@@ -2,6 +2,7 @@
 // Application logic: rules and calculations. No HTML, and no stored data.
 
 class ApplicationNotFoundException extends RuntimeException {}
+class OrganisationRequiredException extends RuntimeException {}
 class ApplicationConflictException extends RuntimeException {
     public $errorCode;
     public $details;
@@ -54,7 +55,22 @@ function readJsonBody() {
 
 
 
-function validateOpportunity($input, $pdo) {
+function validateOrganisation($input) {
+    $errors = [];
+    $name = isset($input["name"]) && is_string($input["name"]) ? trim($input["name"]) : "";
+    $description = $input["description"] ?? "";
+
+    if ($name === "" || mb_strlen($name) > 255) {
+        $errors["name"] = "Organisation name is required and must be no more than 255 characters";
+    }
+    if (!is_string($description) || mb_strlen($description) > 2000) {
+        $errors["description"] = "Description must be text no longer than 2000 characters";
+    }
+
+    return $errors;
+}
+
+function validateOpportunity($input, $pdo, $requireFutureStart = true) {
     $errors = [];
     $name = isset($input["name"]) && is_string($input["name"]) ? trim($input["name"]) : "";
 
@@ -72,23 +88,63 @@ function validateOpportunity($input, $pdo) {
     if (!isset($input["organisation"]) || !is_string($input["organisation"]) || trim($input["organisation"]) === "") {
         $errors["organisation"] = "Organisation is required";
     }
-    if (!isset($input["start_datetime"]) || !strtotime($input["start_datetime"])) {
+    $startDateTime = isset($input["start_datetime"]) && is_string($input["start_datetime"])
+        ? strtotime($input["start_datetime"])
+        : false;
+    if ($startDateTime === false) {
         $errors["start_datetime"] = "Start date and time is required and must be a valid date";
+    } elseif ($requireFutureStart && $startDateTime <= time()) {
+        $errors["start_datetime"] = "Start date and time must be in the future";
     }
-    if (!isset($input["end_datetime"]) || !strtotime($input["end_datetime"])) {
+    $endDateTime = isset($input["end_datetime"]) && is_string($input["end_datetime"])
+        ? strtotime($input["end_datetime"])
+        : false;
+    if ($endDateTime === false) {
         $errors["end_datetime"] = "End date and time is required and must be a valid date";
+    } elseif ($startDateTime !== false && $endDateTime <= $startDateTime) {
+        $errors["end_datetime"] = "End date and time must be later than the start";
     }
     if (!isset($input["location"]) || !is_string($input["location"]) || trim($input["location"]) === "") {
         $errors["location"] = "Location is required";
     }
-    if (!isset($input["capacity"]) || !is_numeric($input["capacity"]) || $input["capacity"] <= 0) {
+    if (filter_var($input["capacity"] ?? null, FILTER_VALIDATE_INT) === false || (int) $input["capacity"] <= 0) {
         $errors["capacity"] = "Capacity is required and must be a positive number";
     }
-    if (!isset($input["sector_id"]) || !is_numeric($input["sector_id"])) {
+    if (filter_var($input["sector_id"] ?? null, FILTER_VALIDATE_INT) === false || (int) $input["sector_id"] < 1) {
         $errors["sector_id"] = "Sector ID is required and must be a number";
+    } else {
+        $statement = $pdo->prepare("SELECT COUNT(*) FROM sectors WHERE id = :id");
+        $statement->execute(["id" => $input["sector_id"]]);
+        if ((int) $statement->fetchColumn() === 0) {
+            $errors["sector_id"] = "Selected category is unavailable";
+        }
     }
-    if (!isset($input["type_id"]) || !is_numeric($input["type_id"])) {
+    if (filter_var($input["type_id"] ?? null, FILTER_VALIDATE_INT) === false || (int) $input["type_id"] < 1) {
         $errors["type_id"] = "Type ID is required and must be a number";
+    } else {
+        $statement = $pdo->prepare("SELECT COUNT(*) FROM opportunity_types WHERE id = :id");
+        $statement->execute(["id" => $input["type_id"]]);
+        if ((int) $statement->fetchColumn() === 0) {
+            $errors["type_id"] = "Selected opportunity type is unavailable";
+        }
+    }
+
+    $skills = $input["skills"] ?? [];
+    if (!is_array($skills)) {
+        $errors["skills"] = "Skills must be a list";
+    } else {
+        $statement = $pdo->prepare("SELECT COUNT(*) FROM skills WHERE id = :id");
+        foreach (array_unique($skills) as $skillId) {
+            if (filter_var($skillId, FILTER_VALIDATE_INT) === false || (int) $skillId < 1) {
+                $errors["skills"] = "Selected skills must have valid IDs";
+                break;
+            }
+            $statement->execute(["id" => $skillId]);
+            if ((int) $statement->fetchColumn() === 0) {
+                $errors["skills"] = "One or more selected skills are unavailable";
+                break;
+            }
+        }
     }
 
     return $errors;
@@ -100,6 +156,12 @@ function validateApplication($input) {
 
     if (filter_var($opportunityId, FILTER_VALIDATE_INT) === false || (int) $opportunityId < 1) {
         $errors["opportunity_id"] = "A valid opportunity ID is required";
+    }
+    if (
+        isset($input["applicant_name"]) &&
+        (!is_string($input["applicant_name"]) || mb_strlen(trim($input["applicant_name"])) > 255)
+    ) {
+        $errors["applicant_name"] = "Applicant name must be text no longer than 255 characters";
     }
 
     return $errors;

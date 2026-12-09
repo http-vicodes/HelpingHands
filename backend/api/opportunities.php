@@ -17,6 +17,15 @@ try {
     }
 
     $pdo = getDBConnection();
+    $organisation = null;
+    if (in_array($method, ["POST", "PUT", "DELETE"], true)) {
+        $identity = authenticateClerkRequest();
+        $organisation = getOrganisationByClerkUserId($pdo, $identity["clerk_user_id"]);
+        if ($organisation === null) {
+            throw new OrganisationRequiredException("Create an organiser profile before managing opportunities.");
+        }
+    }
+
     // One opportunity: opportunities.php?name=Opportunity
     // for basic search by name, we can use the same function as getOpportunityById, 
     // but with a different query
@@ -143,12 +152,16 @@ try {
             $statusCode = 400;
             $data = ["error" => "Request body must be a JSON object"];
         } else {
+            $input["organisation"] = $organisation["name"];
+            $input["organisation_id"] = (int) $organisation["id"];
             $errors = validateOpportunity($input, $pdo);
             if (count($errors) > 0) {
                 $statusCode = 400;
                 $data = ["error" => "Validation failed", "details" => $errors];
             } else {
+                $pdo->beginTransaction();
                 $id = createOpportunity($pdo, $input);
+                $pdo->commit();
                 $statusCode = 201;
                 $data = getOpportunityById($pdo, $id);
             }
@@ -157,10 +170,13 @@ try {
     } elseif ($method === "PUT") {
         $id = requestId();
 
-        if ($id === false) {
+        if ($id === false || $id < 1) {
             $statusCode = 400;
             $data = ["error" => "id must be a whole number"];
-        } elseif (getOpportunityById($pdo, $id) === null) {
+        } elseif (
+            ($existingOpportunity = getOpportunityById($pdo, $id)) === null ||
+            (int) $existingOpportunity["organisation_id"] !== (int) $organisation["id"]
+        ) {
             $statusCode = 404;
             $data = ["error" => "Opportunity not found"];
         } else {
@@ -170,13 +186,17 @@ try {
                 $statusCode = 400;
                 $data = ["error" => "Request body must be a JSON object"];
             } else {
-                $errors = validateOpportunity($input, $pdo);
+                $input["organisation"] = $organisation["name"];
+                $input["organisation_id"] = (int) $organisation["id"];
+                $errors = validateOpportunity($input, $pdo, false);
                 if (count($errors) > 0) {
                     $statusCode = 400;
                     $data = ["error" => "Validation failed", "details" => $errors];
                 } else {
-                    updateOpportunity($pdo, $id, $input);
-                    $statusCode = 201;
+                    $pdo->beginTransaction();
+                    updateOpportunity($pdo, $id, $input, (int) $organisation["id"]);
+                    $pdo->commit();
+                    $statusCode = 200;
                     $data = getOpportunityById($pdo, $id);
                 }
 
@@ -185,16 +205,23 @@ try {
     } elseif ($method === "DELETE") {
         $id = requestId();
 
-        if ($id === false) {
+        if ($id === false || $id < 1) {
             $statusCode = 400;
             $data = ["error" => "id must be a whole number"];
-        } elseif (getOpportunityById($pdo, $id) === null) {
+        } elseif (
+            ($existingOpportunity = getOpportunityById($pdo, $id)) === null ||
+            (int) $existingOpportunity["organisation_id"] !== (int) $organisation["id"]
+        ) {
             $statusCode = 404;
             $data = ["error" => "Opportunity not found"];
         } else {
-                deleteOpportunity($pdo, $id);
-                $statusCode = 204;
-                $data = null;
+                if (!deleteOpportunity($pdo, $id, (int) $organisation["id"])) {
+                    $statusCode = 409;
+                    $data = ["error" => "Opportunities with applications cannot be deleted."];
+                } else {
+                    $statusCode = 204;
+                    $data = null;
+                }
 
             }
     // Preflight: before it sends POST, PUT or DELETE, the browser asks permission
@@ -205,10 +232,28 @@ try {
         header("Allow: GET, POST, PUT, DELETE");
         $data = [ "error" => "Method not allowed"];
     }
+} catch (ApplicationNotFoundException $e) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    $statusCode = 404;
+    $data = ["error" => $e->getMessage()];
+} catch (ApplicationConflictException $e) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    $statusCode = 409;
+    $data = ["error" => $e->getMessage(), "code" => $e->errorCode];
 } catch (PDOException $e) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     error_log($e->getMessage());
     $statusCode = 500;
     $data = ["error" => "Database error"];
+} catch (OrganisationRequiredException $e) {
+    $statusCode = 403;
+    $data = ["error" => $e->getMessage()];
 } catch (ClerkAuthenticationException $e) {
     $statusCode = 401;
     $data = ["error" => "Please sign in to use personalized opportunity matching."];
@@ -217,6 +262,9 @@ try {
     $statusCode = 502;
     $data = ["error" => "Could not verify your account with Clerk. Please try again."];
 } catch (RuntimeException $e) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     error_log($e->getMessage());
     $statusCode = 500;
     $data = ["error" => "The opportunity service is not configured correctly."];

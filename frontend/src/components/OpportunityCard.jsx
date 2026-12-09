@@ -13,7 +13,7 @@ const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
     const [applicationMessage, setApplicationMessage] = useState('')
     const [applicationError, setApplicationError] = useState(false)
     const { getToken } = useAuth()
-    const { isLoaded, isSignedIn } = useUser()
+    const { isLoaded, isSignedIn, user } = useUser()
     const navigate = useNavigate()
     const capacity = Number(opportunity.capacity)
     const applicantCountFromServer = Number(opportunity.current_applicants) || 0
@@ -38,7 +38,7 @@ const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
         setApplicationError(false)
 
         try {
-            const application = await createApplication(opportunity.id, getToken)
+            const application = await createApplication(opportunity.id, getToken, user?.fullName ?? '')
             setApplicationStatus('submitted')
             setSubmittedApplicantCount(Number(application.current_applicants))
             setApplicationMessage('Your application has been submitted.')
