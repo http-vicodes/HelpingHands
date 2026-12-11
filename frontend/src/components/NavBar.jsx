@@ -19,11 +19,11 @@ const NavBar = () => {
             <h1 className="text-green-600 ">Helping</h1><h1 className="text-orange-400 text-bold">Hands</h1>
         </div>
         <nav className="flex justify-between font-medium font-nunito">
-            <NavLink to="/" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">Home</NavLink>
-            <NavLink to="/opportunities" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">Find Opportunities</NavLink>
-            {isStudent && <NavLink to="/dashboard" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">My Dashboard</NavLink>}
-            {isStudent && <NavLink to="/calendar" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">Calendar</NavLink>}
-            {isStudent && <NavLink to="/profile" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">My Profile</NavLink>}
+            <NavLink to="/" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Home</NavLink>
+            <NavLink to="/opportunities" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Find Opportunities</NavLink>
+            {isStudent && <NavLink to="/dashboard" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>My Dashboard</NavLink>}
+            {isStudent && <NavLink to="/calendar" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Calendar</NavLink>}
+            {isStudent && <NavLink to="/profile" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>My Profile</NavLink>}
             {isCharity && (
                 <NavLink
                     className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}
@@ -35,9 +35,9 @@ const NavBar = () => {
             {
                 isLoaded && (
                     isSignedIn
-                        ? <button type="button" onClick={handleSignOut} className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">Sign Out</button>
+                        ? <button type="button" onClick={handleSignOut} className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Sign Out</button>
                         : <>
-                            <NavLink to="/sign-in" className="m-5 hover:bg-green-700 hover:text-white p-3 rounded-md">Sign In</NavLink>
+                            <NavLink to="/sign-in" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Sign In</NavLink>
                             <NavLink to="/signup" className="m-5 bg-orange-400 hover:bg-orange-500 text-white p-3 rounded-md">Sign Up</NavLink>
                         </>
                 )

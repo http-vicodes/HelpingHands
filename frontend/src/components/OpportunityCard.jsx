@@ -3,7 +3,48 @@ import { useAuth, useUser } from '@clerk/react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { createApplication } from '../../api/HelpingHandsApi.js'
+import animalsImage from '../assets/images/animals-nature-animal-wildlife-wild-zoo-fur-658072-pxhere.com?url'
+import communityImage from '../assets/images/community-hand-tree-grass-group-people-plant-954284-pxhere.com?url'
+import educationImage from '../assets/images/education-apple-book-plant-fruit-flower-food-1109949-pxhere.com?url'
+import elderlyCareImage from '../assets/images/elderlycare-man-black-and-white-vehicle-sitting-black-monochrome-858183-pxhere.com?url'
+import environmentImage from '../assets/images/environment-landscape-tree-nature-grass-horizon-cloud-1018450-pxhere.com?url'
+import healthImage from '../assets/images/health-caucasian-coat-doctor-employees-female-health-1446749-pxhere.com?url'
 import OpportunityDetailsPopUp from './OpportunityDetailsPopUp'
+
+const categoryPresentations = {
+    animals: {
+        image: animalsImage,
+        badgeClasses: 'border-yellow-600 bg-yellow-50 text-yellow-800',
+    },
+    community: {
+        image: communityImage,
+        badgeClasses: 'border-gray-500 bg-gray-100 text-gray-700',
+    },
+    education: {
+        image: educationImage,
+        badgeClasses: 'border-red-600 bg-red-50 text-red-800',
+    },
+    elderlycare: {
+        image: elderlyCareImage,
+        badgeClasses: 'border-purple-600 bg-purple-50 text-purple-800',
+    },
+    environment: {
+        image: environmentImage,
+        badgeClasses: 'border-green-700 bg-green-50 text-green-800',
+    },
+    health: {
+        image: healthImage,
+        badgeClasses: 'border-blue-600 bg-blue-50 text-blue-800',
+    },
+}
+
+function getCategoryPresentation(sectorName) {
+    const categoryKey = String(sectorName ?? '').toLowerCase().replace(/[^a-z]/g, '')
+    return categoryPresentations[categoryKey] ?? {
+        image: null,
+        badgeClasses: 'border-stone-300 bg-stone-50 text-stone-700',
+    }
+}
 
 const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
     const [showDetails, setShowDetails] = useState(false)
@@ -16,6 +57,7 @@ const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
     const { isLoaded, isSignedIn, user } = useUser()
     const navigate = useNavigate()
     const capacity = Number(opportunity.capacity)
+    const categoryPresentation = getCategoryPresentation(opportunity.sector_name)
     const applicantCountFromServer = Number(opportunity.current_applicants) || 0
     const isOpen = opportunity.is_open === undefined || Number(opportunity.is_open) === 1
     const serverHasApplied = opportunity.has_applied === true || Number(opportunity.has_applied) === 1
@@ -77,8 +119,22 @@ const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
     return (
         <>
             <div className="flex flex-col p-4 bg-white w-full rounded-xl border border-stone-200">
-                <img className="w-full h-32 object-cover border border-stone-300 rounded-md" src="" alt="This the opportunity's image" />
-                <p className="text-xs p-1 mt-3 border border-green-700 rounded w-24 text-center text-green-800 rounded-full bg-green-50">{opportunity.sector_name}</p>
+                {categoryPresentation.image ? (
+                    <img
+                        alt={`${opportunity.sector_name} volunteer opportunity`}
+                        className="h-32 w-full rounded-md border border-stone-300 object-cover"
+                        decoding="async"
+                        loading="lazy"
+                        src={categoryPresentation.image}
+                    />
+                ) : (
+                    <div className="flex h-32 w-full items-center justify-center rounded-md border border-stone-300 bg-stone-50 text-sm text-stone-500">
+                        Image unavailable
+                    </div>
+                )}
+                <p className={`mt-3 w-fit rounded-full border px-3 py-1 text-center text-xs font-medium ${categoryPresentation.badgeClasses}`}>
+                    {opportunity.sector_name}
+                </p>
                 <h2 className="text-base font-bold mt-2">{opportunity.name}</h2>
                 <p className="text-xs text-stone-500">{opportunity.organisation}</p>
 
@@ -138,6 +194,7 @@ const OpportunityCard = ({ opportunity, showMatchReport = false }) => {
                 <OpportunityDetailsPopUp
                     applicationError={applicationError}
                     applicationMessage={applicationMessage}
+                    categoryBadgeClasses={categoryPresentation.badgeClasses}
                     currentApplicants={currentApplicants}
                     hasApplied={hasApplied}
                     isApplying={isApplying}

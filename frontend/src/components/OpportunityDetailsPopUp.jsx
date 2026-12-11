@@ -30,6 +30,7 @@ function formatTime(value) {
 
 const OpportunityDetailsPopUp = ({
     opportunity,
+    categoryBadgeClasses,
     currentApplicants,
     isLoaded,
     isSignedIn,
@@ -65,14 +66,14 @@ const OpportunityDetailsPopUp = ({
             >
                 <button
                     aria-label="Close opportunity details"
-                    className="absolute right-4 top-4 rounded-full p-1 text-stone-500 hover:bg-stone-100"
+                    className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-1 text-stone-500 hover:bg-white"
                     onClick={onClose}
                     type="button"
                 >
                     <X size={20} />
                 </button>
 
-                <p className="mb-3 w-fit rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+                <p className={`mb-3 w-fit rounded-full border px-3 py-1 text-xs font-semibold ${categoryBadgeClasses}`}>
                     {opportunity.sector_name}
                 </p>
                 <h2 className="pr-8 text-xl font-bold" id="opportunity-details-title">
