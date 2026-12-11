@@ -35,7 +35,7 @@ const NavBar = () => {
             {
                 isLoaded && (
                     isSignedIn
-                        ? <button type="button" onClick={handleSignOut} className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Sign Out</button>
+                        ? <button type="button" onClick={handleSignOut} className="m-5 rounded-md p-3 hover:bg-green-700 hover:text-white">Sign Out</button>
                         : <>
                             <NavLink to="/sign-in" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Sign In</NavLink>
                             <NavLink to="/signup" className="m-5 bg-orange-400 hover:bg-orange-500 text-white p-3 rounded-md">Sign Up</NavLink>

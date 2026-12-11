@@ -103,10 +103,11 @@ function clerkHttpRequest($url) {
     $caBundle = $_ENV["CURL_CA_BUNDLE"] ?? $_SERVER["CURL_CA_BUNDLE"] ?? getenv("CURL_CA_BUNDLE");
     if (is_string($caBundle) && trim($caBundle) !== "") {
         $caBundle = trim($caBundle);
-        if (!is_file($caBundle) || !is_readable($caBundle)) {
-            throw new RuntimeException("The configured CURL_CA_BUNDLE file cannot be read");
+        if (is_file($caBundle) && is_readable($caBundle)) {
+            $options[CURLOPT_CAINFO] = $caBundle;
+        } else {
+            error_log("Ignoring unreadable CURL_CA_BUNDLE: " . $caBundle);
         }
-        $options[CURLOPT_CAINFO] = $caBundle;
     }
     curl_setopt_array($handle, $options);
 

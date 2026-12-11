@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . "/vendor/autoload.php";
-Dotenv\Dotenv::createImmutable(__DIR__)->safeLoad();
+Dotenv\Dotenv::createMutable(__DIR__)->safeLoad();
 
 const DB_HOST = "localhost";
 const DB_NAME = "helping_hands";

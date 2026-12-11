@@ -146,7 +146,7 @@ try {
     if ($pdo !== null && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    error_log($exception->getMessage());
+    error_log(get_class($exception) . ": " . $exception->getMessage());
     $statusCode = 500;
     $data = ["error" => "The profile service is not configured correctly."];
 }
