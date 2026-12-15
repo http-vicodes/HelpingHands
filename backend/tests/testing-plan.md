@@ -51,15 +51,99 @@ Import `postman/HelpingHands.postman_collection.json`, then use **Run collection
 
 | Test ID | AC | Function under test | Input | Expected | Actual | Result | Date |
 |---|---|---|---|---|---|---|---|
-| U01 | AC1 | `validateUser` | Valid fullname and email | true and no validation errors | true | PASS | 15/12/2026 |
-| U02 | AC1 | `validateUser` | Empty string for fullname | returns validation errors | exception error 'A valid email is required' | PASS | 15/12/2026 |
-| U03 | AC1 | `validateUser` | fullname longer than an 100 chars | returns validation errors | exception error 'Name must be less than a 100 characters' | PASS | 15/12/2026 |
-| U04 | AC1 | `validateProfile` | Valid name, location, interest, skill, availability, and existing type preference | data is saved and no validation errors | data is saved and no validation errors | PASS | 15/12/2026 |
-| U05 | AC2, AC3 | `validateProfile` | Empty name/location/interests/availability or invalid type preference | returns validation errors | custom excpetion error for missing and invalid field(s) | PASS | 15/12/2026 | 
-| U06 | AC11 | `validateOrganisation` | Name of the organisation and description in valid formats | true and no validation errors | true | PASS | 15/12/2026 | 
-| U07 | AC12, AC13 | `validateOrganisation` | Name of the organisation is empty and description is a list | returns validation errors | exception errors 'Organisation name is required and must be no more than 255 characters' and 'Description must be text no longer than 2000 characters' | PASS | 15/12/2026 | 
-| U08 | AC12 | `validateOrganisation` | Names of organisation and description are over their limit amount in characters| returns validation errors stating their limits | exception errors 'Organisation name is required and must be no more than 255 characters' and 'Description must be text no longer than 2000 characters' | PASS | 15/12/2026 | 
-| U09 | AC11 | `validateOpportunity` | Valid opportunity name, description, organisation, start date and time, end date and time, location, capacity, secor, type and wanted skills  | true and no validation errors | true | PASS | 15/12/2026 | 
-| U10| AC12, AC13 | `validateOpportunity` | Empty name/description/date/capacity/location/type/sector/skills or invalid type, sector or skills |returns validation errors stating their limits| custom excpetion error for missing and invalid field(s) | PASS | 15/12/2026 | 
+| UT01 | AC1 | `validateUser` | Valid name and email | No errors returned | No errors returned | PASS | 15/12/2026 |
+| UT02 | AC3 | `validateUser` | Empty name | Name error returned | Returned error: 'Name is required and must be less than 100 characters' | PASS | 15/12/2026 |
+| UT03 | AC3 | `validateUser` | Name containing only spaces | Name error returned | Returned error: 'Name is required and must be less than 100 characters' | PASS | 15/12/2026 |
+| UT04 | AC1 | `validateUser` | Name of exactly 100 characters (boundary) | No errors returned | No errors returned | PASS | 15/12/2026 |
+| UT05 | AC2 | `validateUser` | Name of 101 characters (boundary) | Name error returned | Returned error: 'Name is required and must be less than 100 characters' | PASS | 15/12/2026 |
+| UT06 | AC2 | `validateUser` | Invalid email format ('not-an-email') | Email error returned | Returned error: 'A valid email is required' | PASS | 15/12/2026 |
+| UT07 | AC1 | `validateProfile` | Valid name, location, interest, skill, availability and an existing type preference | No errors returned | No errors returned | PASS | 15/12/2026 |
+| UT08 | AC2, AC3 | `validateProfile` | Empty name, location, interests and availability; skills not a list; invalid type preference | An error returned for each field | Returned one error for each of the six fields, with the expected messages | PASS | 15/12/2026 |
+| UT09 | AC2 | `validateProfile` | Valid profile with an interest that does not exist in the database | Interests error returned | Returned error: 'One or more selected interests are unavailable' | PASS | 15/12/2026 |
+| UT10 | AC11 | `validateOrganisation` | Valid organisation name and description | No errors returned | No errors returned | PASS | 15/12/2026 |
+| UT11 | AC11 | `validateOrganisation` | Organisation name of exactly 255 characters (boundary) | No errors returned | No errors returned | PASS | 15/12/2026 |
+| UT12 | AC13 | `validateOrganisation` | Organisation name containing only spaces | Name error returned | Returned error: 'Organisation name is required and must be no more than 255 characters' | PASS | 15/12/2026 |
+| UT13 | AC12 | `validateOrganisation` | Description given as a list instead of text | Description error returned | Returned error: 'Description must be text no longer than 2000 characters' | PASS | 15/12/2026 |
+| UT14 | AC12 | `validateOrganisation` | Organisation name of 256 characters (boundary) | Name error returned | Returned error: 'Organisation name is required and must be no more than 255 characters' | PASS | 15/12/2026 |
+| UT15 | AC12 | `validateOrganisation` | Description of 2001 characters (boundary) | Description error returned | Returned error: 'Description must be text no longer than 2000 characters' | PASS | 15/12/2026 |
+| UT16 | AC11 | `validateOpportunity` | Valid name, description, organisation, start and end date and time, location, capacity, sector, type and skills | No errors returned | No errors returned | PASS | 15/12/2026 |
+| UT17 | AC12, AC13 | `validateOpportunity` | Empty name, organisation and location; description not text; missing dates; capacity, sector and type of 0; skills not a list | An error returned for each field | Returned one error for each of the ten fields, with the expected messages | PASS | 15/12/2026 |
+| UT18 | AC12 | `validateOpportunity` | End date and time one hour before the start | End date error returned | Returned error: 'End date and time must be later than the start' | PASS | 15/12/2026 |
+| UT19 | AC12 | `validateOpportunity` | Valid opportunity with a sector that does not exist in the database | Sector error returned | Returned error: 'Selected category is unavailable' | PASS | 15/12/2026 |
+| UT20 | AC12 | `validateOpportunity` | Start date and time in the past | Start date error returned | Returned error: 'Start date and time must be in the future' | PASS | 15/12/2026 |
+| UT21 | AC11 | `validateOpportunity` | Start date in the past, with the future start rule switched off | No errors returned | No errors returned | PASS | 15/12/2026 |
 
 
+---
+
+## 3. Manual API tests (Postman)
+
+| Test ID | AC | Method and endpoint | Request body / params | Expected status and response | Actual | Result | Date |
+|---|---|---|---|---|---|---|---|
+| API1 | | `POST /api/profiles.php` | Valid profile | 201, profile returned | | | |
+| API2 | | `POST /api/profiles.php` | Missing location | 400, field error | | | |
+| API3 | | `GET /api/recommendations.php` | | 200, matching opportunities | | | |
+| API4 | | `POST /api/opportunities.php` | End before start | 400, field error | | | |
+
+---
+
+## 4. Integration tests (bottom-up)
+
+### Level 1: API and database (Postman + phpMyAdmin)
+
+| Test ID | AC | Steps | Expected result | Actual | Result | Date |
+|---|---|---|---|---|---|---|
+| IT1 | | Send a valid profile in Postman, then check phpMyAdmin | 201; new rows in `profiles`, `profile_interests`, `profile_availability` | | | |
+| IT2 | | Send an invalid profile, then check phpMyAdmin | 400; no new rows saved | | | |
+
+### Level 2: Frontend, API and database (browser + DevTools)
+
+| Test ID | AC | Steps | Expected result | Actual | Result | Date |
+|---|---|---|---|---|---|---|
+| IT3 | | Fill in and submit the profile form | Request contains form data; 201; success message shown; rows saved | | | |
+| IT4 | | Submit the form with a required field empty | 400; error shown under the field; nothing saved | | | |
+
+---
+
+## 5. Bug and change log
+
+| Bug ID | Test ID | What failed | Cause | Fix | Commit | Retest result | Date |
+|---|---|---|---|---|---|---|---|
+| B1 | | | | | | | |
+
+---
+
+## 6. Regression log
+
+| Date | Change made | Suites rerun | Result | Notes |
+|---|---|---|---|---|
+| | | Unit tests, Postman collection | | |
+
+---
+
+## 7. Self-review checklist
+
+Completed before each commit (see the pull request template).
+
+**Requirements**
+- [] The change meets the acceptance criteria for its requirement IDs
+- [ ] The commit message references the requirement
+
+**Testing**
+- [ ] Unit tests pass
+- [ ] Postman collection runs without failures
+- [ ] Error cases tested, not only the successful path
+
+**Security and data**
+- [ ] Input validated on both frontend and backend
+- [ ] Queries use prepared statements
+- [ ] No credentials committed
+
+**Code quality**
+- [ ] Clear, consistent naming
+- [ ] No leftover debug code or unused imports
+
+**Frontend**
+- [+] Matches the Figma design
+- [ ] Works on a phone-sized screen
+- [ ] Every input has a label
