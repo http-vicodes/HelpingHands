@@ -168,7 +168,7 @@ function validateApplication($input) {
 }
 
 
-function validateUser($input, $pdo) {
+function validateUser($input) {
     $errors = [];
     $name = isset($input["name"]) && is_string($input["name"]) ? trim($input["name"]) : "";
 
@@ -182,7 +182,7 @@ function validateUser($input, $pdo) {
 }
 
 function validateProfile($input, $pdo) {
-    $errors = [];
+    $errors = []; 
     $name = isset($input["name"]) && is_string($input["name"]) ? trim($input["name"]) : "";
 
     if ($name === "" || mb_strlen($name) > 100) {
