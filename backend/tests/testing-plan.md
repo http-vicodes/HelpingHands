@@ -83,13 +83,12 @@ vendor/bin/phpunit tests
 | API09 | AC4 | `PUT /api/profile.php` | Name containing SQL (`'); DROP TABLE users; --`) | 200, name saved as plain text, all tables intact | 200 OK Request successful. Malicious sql query was parsed as a plain text as part of the user's name | PASS | 16/12/2026 |
 | API10 | QR3 | `GET /api/profile.php` | No Authorization header | 401, session invalid message | 401 Unauthorized: "Your session is invalid or has expired. Please sign in again" | PASS | 16/12/2026 |
 | API11 | QR3 | `PATCH /api/profile.php` | Any body | 405, "Method not allowed" | 405 Method Not Allowed: "Method not allowed" | PASS | 16/12/2026 |
-| API12 | | `DELETE /api/profile.php` | Profile exists | 204, no response body | 204 No Content
-There is no content to send for this request except for headers. | PASS | 16/12/2026 |
+| API12 | | `DELETE /api/profile.php` | Profile exists | 204, no response body | 204 No Content There is no content to send for this request except for headers. | PASS | 16/12/2026 |
 | API13 | | `GET /api/profile.php` | Profile deleted | 404, "Profile not found" | "Profile not found" | PASS | 16/12/2026 |
 | API14 | FR3 | `GET /api/opportunities.php?best_matches=true` | Signed-in user with a profile | 200, opportunities with `matching_reasons` | 200 OK Request Successfull. Returns all opportunities sorted through top matches | PASS | 16/12/2026 |
 | API15 | FR5 | `POST /api/opportunities.php` | Organiser, valid opportunity | 201, created opportunity returned | 201 Created. Returns the data of new opportunity added | PASS | 16/12/2026 |
 | API16 | QR3 | `POST /api/opportunities.php` | Organiser, end time before start time | 400, validation error for `end_datetime` | 400 Bad Request. Validation failed: "End date and time must be later than the start" | PASS | 16/12/2026 |
-| API17 | QR3 | `POST /api/organiser.php` | Same account, second organisation | 409, "organisation_exists" | 409 Conflict.  "An organisation is already linked to this account. code: "organisation_exists" | PASS | |
+| API17 | QR3 | `POST /api/organiser.php` | Same account, second organisation | 409, "organisation_exists" | 409 Conflict.  "An organisation is already linked to this account. code: "organisation_exists" | PASS | 16/12/2026 |
 | API18 | FR7 | `POST /api/applications.php` | Valid `opportunity_id` | 201, application returned | 201 Created. A new resource was created successfully. Data of the junction table row between applicant and opportunity is returned | PASS | 16/12/2026 |
 | API19 | QR3 | `POST /api/applications.php` | Same opportunity a second time | 409, "already_applied" | 409 Conflict: "You have already applied for this opportunity."| PASS | 16/12/2026 |
 
