@@ -7,22 +7,13 @@ This file records how the coded features of Helping Hands are tested, following 
 
 ---
 
-## How to run the tests
+## How to run the unit tests
 
 **Unit tests (PHPUnit)**
 ```
 cd backend
 vendor/bin/phpunit tests
 ```
-
-**API tests (Postman)**
-Import `postman/HelpingHands.postman_collection.json`, then use **Run collection**.
-
-**Integration tests**
-1. Start the backend: `php -S localhost:8000`
-2. Start the frontend: `npm run dev`
-3. Reset the database: run `schema.sql`, then `seed.sql`
-4. Follow the integration test cases below, with DevTools (Network tab) and phpMyAdmin open.
 
 ---
 
@@ -78,12 +69,29 @@ Import `postman/HelpingHands.postman_collection.json`, then use **Run collection
 
 ## 3. Manual API tests (Postman)
 
+
 | Test ID | AC | Method and endpoint | Request body / params | Expected status and response | Actual | Result | Date |
 |---|---|---|---|---|---|---|---|
-| API1 | | `POST /api/profiles.php` | Valid profile | 201, profile returned | | | |
-| API2 | | `POST /api/profiles.php` | Missing location | 400, field error | | | |
-| API3 | | `GET /api/recommendations.php` | | 200, matching opportunities | | | |
-| API4 | | `POST /api/opportunities.php` | End before start | 400, field error | | | |
+| API01 | FR2 | `GET /api/profile.php` | No profile exists yet | 404, "Profile not found" | "Profile not found" | PASS | 16/12/2026 |
+| API02 | AC1 | `POST /api/profile.php` | Valid profile | 201, saved profile returned | 201, saved profile returned | PASS | 16/12/2026 |
+| API03 | FR2 | `GET /api/profile.php` | Profile exists | 200, saved details returned |200 OK Request successful. | PASS | 16/12/2026 |
+| API04 | AC3 | `POST /api/profile.php` | Empty name | 400, validation error for `name` |  400 Bad Request. Validation failed: "Name is required and must be less than 100 characters" | PASS | 16/12/2026 |
+| API05 | AC2 | `POST /api/profile.php` | Invalid availability day ("Funday") | 400, validation error for `availability` |  400 Bad Request. Validation failed: "Availability contains an invalid day" | PASS | 16/12/2026 |
+| API06 | AC2 | `POST /api/profile.php` | Body that is not valid JSON | 400, "Request body must be a JSON object" |  400 Bad Request. "Request must be a JSON object" | PASS | 16/12/2026 |
+| API07 | FR2 | `PUT /api/profile.php` | Valid profile with an updated location | 200, updated details returned | 200 OK Request successful. Data returned with new updated location | PASS | 16/12/2026 |
+| API08 | AC3 | `PUT /api/profile.php` | Empty location | 400, validation error for `location` |  400 Bad Request. Validation failed: "Location is required" | PASS | 16/12/2026 |
+| API09 | AC4 | `PUT /api/profile.php` | Name containing SQL (`'); DROP TABLE users; --`) | 200, name saved as plain text, all tables intact | 200 OK Request successful. Malicious sql query was parsed as a plain text as part of the user's name | PASS | 16/12/2026 |
+| API10 | QR3 | `GET /api/profile.php` | No Authorization header | 401, session invalid message | 401 Unauthorized: "Your session is invalid or has expired. Please sign in again" | PASS | 16/12/2026 |
+| API11 | QR3 | `PATCH /api/profile.php` | Any body | 405, "Method not allowed" | 405 Method Not Allowed: "Method not allowed" | PASS | 16/12/2026 |
+| API12 | | `DELETE /api/profile.php` | Profile exists | 204, no response body | 204 No Content
+There is no content to send for this request except for headers. | PASS | 16/12/2026 |
+| API13 | | `GET /api/profile.php` | Profile deleted | 404, "Profile not found" | "Profile not found" | PASS | 16/12/2026 |
+| API14 | FR3 | `GET /api/opportunities.php?best_matches=true` | Signed-in user with a profile | 200, opportunities with `matching_reasons` | 200 OK Request Successfull. Returns all opportunities sorted through top matches | PASS | 16/12/2026 |
+| API15 | FR5 | `POST /api/opportunities.php` | Organiser, valid opportunity | 201, created opportunity returned | 201 Created. Returns the data of new opportunity added | PASS | 16/12/2026 |
+| API16 | QR3 | `POST /api/opportunities.php` | Organiser, end time before start time | 400, validation error for `end_datetime` | 400 Bad Request. Validation failed: "End date and time must be later than the start" | PASS | 16/12/2026 |
+| API17 | QR3 | `POST /api/organiser.php` | Same account, second organisation | 409, "organisation_exists" | 409 Conflict.  "An organisation is already linked to this account. code: "organisation_exists" | PASS | |
+| API18 | FR7 | `POST /api/applications.php` | Valid `opportunity_id` | 201, application returned | 201 Created. A new resource was created successfully. Data of the junction table row between applicant and opportunity is returned | PASS | 16/12/2026 |
+| API19 | QR3 | `POST /api/applications.php` | Same opportunity a second time | 409, "already_applied" | 409 Conflict: "You have already applied for this opportunity."| PASS | 16/12/2026 |
 
 ---
 
@@ -105,23 +113,7 @@ Import `postman/HelpingHands.postman_collection.json`, then use **Run collection
 
 ---
 
-## 5. Bug and change log
-
-| Bug ID | Test ID | What failed | Cause | Fix | Commit | Retest result | Date |
-|---|---|---|---|---|---|---|---|
-| B1 | | | | | | | |
-
----
-
-## 6. Regression log
-
-| Date | Change made | Suites rerun | Result | Notes |
-|---|---|---|---|---|
-| | | Unit tests, Postman collection | | |
-
----
-
-## 7. Self-review checklist
+## 5. Self-review checklist
 
 Completed before each commit (see the pull request template).
 
