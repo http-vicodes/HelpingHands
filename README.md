@@ -56,7 +56,8 @@ Install these before setting up the project:
 | PHP 8 | With the `pdo_mysql`, `curl`, `openssl` and `mbstring` extensions enabled in `php.ini` |
 | Composer | PHP package manager, from getcomposer.org |
 | MySQL 8 | Running locally on port 3306 |
-| A Clerk account | Free, from clerk.com, with an application created for Helping Hands |
+
+You do not need your own Clerk account: the project uses the existing Helping Hands Clerk application, whose public settings are given below.
 
 ---
 
@@ -97,22 +98,27 @@ Running `schema.sql` again resets every table, so always run `seed.sql` straight
 
 ### 2. Configure the backend
 
-1. Open `backend/database.php` and set `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS` to match your local MySQL server.
-2. Create a file called `.env` in the `backend` folder with these settings:
+1. Create a file called `.env` in the `backend` folder with these settings, replacing the database values with those of your local MySQL server:
 
 ```
-CLERK_FRONTEND_API_URL=https://your-app.clerk.accounts.dev
+CLERK_FRONTEND_API_URL=https://inspired-glowworm-6590.clerk.accounts.dev
 HELPING_HANDS_ALLOWED_ORIGINS=http://localhost:5173
-CURL_CA_BUNDLE=C:\path\to\cacert.pem
+DB_HOST=localhost
+DB_NAME=helping_hands
+DB_USER=root
+DB_PASS="your_mysql_password"
 ```
 
-| Setting | Where to find it |
+| Setting | Notes |
 |---|---|
-| `CLERK_FRONTEND_API_URL` | Clerk Dashboard, API keys page (the Frontend API URL) |
+| `CLERK_FRONTEND_API_URL` | The Helping Hands Clerk application (use as given) |
 | `HELPING_HANDS_ALLOWED_ORIGINS` | The address of the frontend; several addresses can be separated with commas |
-| `CURL_CA_BUNDLE` | Optional. Only needed on Windows if PHP cannot verify Clerk's HTTPS certificate: download `cacert.pem` from curl.se and give its full path |
+| `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` | Your local MySQL connection details |
+| `CURL_CA_BUNDLE` | Optional. Only add this if PHP cannot verify Clerk's HTTPS certificate (common on Windows): download `cacert.pem` from curl.se and add `CURL_CA_BUNDLE="C:\\path\\to\\cacert.pem"` |
 
-3. Install the PHP dependencies, from the `backend` folder:
+Write each setting as `NAME=value`, with no spaces around `=` and no semicolons.
+
+2. Install the PHP dependencies, from the `backend` folder:
 
 ```
 composer install
@@ -123,10 +129,10 @@ composer install
 1. Create a file called `.env` in the `frontend` folder:
 
 ```
-VITE_CLERK_PUBLISHABLE_KEY=pk_test_your_key
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_ADD_THE_FULL_KEY_HERE
 ```
 
-The publishable key is on the Clerk Dashboard, API keys page.
+This is the publishable key of the Helping Hands Clerk application. It is designed to be public, so it is safe to share.
 
 2. Check that `frontend/src/config.js` points at the local API:
 
@@ -158,3 +164,4 @@ npm run dev
 
 Then open **http://localhost:5173** in your browser.
 
+---

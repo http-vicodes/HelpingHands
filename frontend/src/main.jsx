@@ -5,11 +5,9 @@ import './index.css'
 import App from './App.jsx'
 import { ClerkProvider } from '@clerk/react'
 
-const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
+const clerkPublishableKey = 'pk_test_aW5zcGlyZWQtZ2xvd3dvcm0tNjU5MC5jbGVyay5hY2NvdW50cy5kZXYk'
 
-if (!clerkPublishableKey) {
-  throw new Error('Missing VITE_CLERK_PUBLISHABLE_KEY. Add it to frontend/.env.local.')
-}
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
