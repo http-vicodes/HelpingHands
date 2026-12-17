@@ -1,0 +1,2501 @@
+23:17:14.314 GET http://localhost:8000/profiles.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59297
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "64bb70b2-bc4a-4c89-9fa0-ee55084ff05d",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Tue, 15 Dec 2026 23:17:14 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "text/html; charset=UTF-8",
+    "content-length": "613"
+  },
+  "Response Body": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>404 Not Found</title><style>\nbody { background-color: #fcfcfc; color: #333333; margin: 0; padding:0; }\nh1 { font-size: 1.5em; font-weight: normal; background-color: #9999cc; min-height:2em; line-height:2em; border-bottom: 1px inset black; margin: 0; }\nh1, p { padding-left: 10px; }\ncode.url { background-color: #eeeeee; font-family:monospace; padding:0 2px;}\n</style>\n</head><body><h1>Not Found</h1><p>The requested resource <code class=\"url\">/profiles.php</code> was not found on this server.</p></body></html>"
+}
+23:23:01.392 GET http://localhost:8000/api/profiles.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 58386
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "626c5e43-d6f8-4707-87d8-df60ec506660",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Tue, 15 Dec 2026 23:23:01 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "text/html; charset=UTF-8",
+    "content-length": "617"
+  },
+  "Response Body": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>404 Not Found</title><style>\nbody { background-color: #fcfcfc; color: #333333; margin: 0; padding:0; }\nh1 { font-size: 1.5em; font-weight: normal; background-color: #9999cc; min-height:2em; line-height:2em; border-bottom: 1px inset black; margin: 0; }\nh1, p { padding-left: 10px; }\ncode.url { background-color: #eeeeee; font-family:monospace; padding:0 2px;}\n</style>\n</head><body><h1>Not Found</h1><p>The requested resource <code class=\"url\">/api/profiles.php</code> was not found on this server.</p></body></html>"
+}
+23:23:07.358 GET http://localhost:8000/profiles.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 61790
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "e777e12c-cb1e-4f6f-bea4-20eeec4986d1",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Tue, 15 Dec 2026 23:23:07 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "text/html; charset=UTF-8",
+    "content-length": "613"
+  },
+  "Response Body": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>404 Not Found</title><style>\nbody { background-color: #fcfcfc; color: #333333; margin: 0; padding:0; }\nh1 { font-size: 1.5em; font-weight: normal; background-color: #9999cc; min-height:2em; line-height:2em; border-bottom: 1px inset black; margin: 0; }\nh1, p { padding-left: 10px; }\ncode.url { background-color: #eeeeee; font-family:monospace; padding:0 2px;}\n</style>\n</head><body><h1>Not Found</h1><p>The requested resource <code class=\"url\">/profiles.php</code> was not found on this server.</p></body></html>"
+}
+23:28:37.489 GET http://localhost:8000/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 58488
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "199e8291-f032-44bd-824a-a78d4cb75f68",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Tue, 15 Dec 2026 23:28:37 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "text/html; charset=UTF-8",
+    "content-length": "618"
+  },
+  "Response Body": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>404 Not Found</title><style>\nbody { background-color: #fcfcfc; color: #333333; margin: 0; padding:0; }\nh1 { font-size: 1.5em; font-weight: normal; background-color: #9999cc; min-height:2em; line-height:2em; border-bottom: 1px inset black; margin: 0; }\nh1, p { padding-left: 10px; }\ncode.url { background-color: #eeeeee; font-family:monospace; padding:0 2px;}\n</style>\n</head><body><h1>Not Found</h1><p>The requested resource <code class=\"url\">/opportunities.php</code> was not found on this server.</p></body></html>"
+}
+23:31:44.676 GET http://localhost:8000/api/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 60951
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "df7c9427-25ce-4331-a583-ead2267b51af",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Tue, 15 Dec 2026 23:31:44 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "The console only shows response bodies smaller than 10 KB inline. To view the complete body, inspect it by clicking Open."
+}
+23:41:42.524 GET http://localhost:8000/api/profiles.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 55620
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "69f9e2b1-b281-429d-935f-3a2ad6727256",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Tue, 15 Dec 2026 23:41:42 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "text/html; charset=UTF-8",
+    "content-length": "617"
+  },
+  "Response Body": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>404 Not Found</title><style>\nbody { background-color: #fcfcfc; color: #333333; margin: 0; padding:0; }\nh1 { font-size: 1.5em; font-weight: normal; background-color: #9999cc; min-height:2em; line-height:2em; border-bottom: 1px inset black; margin: 0; }\nh1, p { padding-left: 10px; }\ncode.url { background-color: #eeeeee; font-family:monospace; padding:0 2px;}\n</style>\n</head><body><h1>Not Found</h1><p>The requested resource <code class=\"url\">/api/profiles.php</code> was not found on this server.</p></body></html>"
+}
+23:44:22.734 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59942
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "ae6aff81-c2a0-4930-865c-10cbc626c71d",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Tue, 15 Dec 2026 23:44:22 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+00:14:29.355 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54954
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "ed8191c6-cbfe-4fdb-b07a-cef3a7308a58",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:14:29 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+00:14:42.063 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 53155
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "76736432-4f73-4dfe-9f1b-fda1329a37ac",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:14:42 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+00:16:38.065 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 55539
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "57785e78-854b-4d1a-b9c3-957262b7b438",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer {{json_web_token_0v9v}}"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:16:38 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+00:17:14.711 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 62005
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "d08c6043-d54f-48f3-add8-12846deae61b",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:17:14 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+00:28:51.472 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 58708
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "4eb42e04-2abc-472f-aee3-6e5213be9008",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:28:51 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Profile not found\"}"
+}
+00:36:16.338 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 51416
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "91777ee5-2a13-4cc0-9a46-5020c43049d7",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:36:16 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+00:39:29.892 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 61879
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "9154c20b-591e-4591-b589-171a7f48e631",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:39:29 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":1,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+00:42:08.643 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 49670
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "05a5eeb6-45e4-41eb-824e-dcc07a6c568a",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:42:08 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":1,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+00:43:36.309 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 57820
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "740faabb-2349-4a52-8102-2abd5afd0475",
+    "content-type": "application/json",
+    "content-length": "206",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:43:36 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"name\":\"Name is required and must be less than 100 characters\"}}"
+}
+00:46:01.219 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 65052
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "fc37bd42-9776-4427-8cff-d94fa439ab7c",
+    "content-type": "application/json",
+    "content-length": "220",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Funday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:46:01 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"availability\":\"Availability contains an invalid day\"}}"
+}
+00:48:03.333 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54882
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "caadf638-1ce2-4f66-9a1f-2addbce7db7c",
+    "content-type": "text/plain",
+    "content-length": "218",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Funday\"],\r\n  \"type_preference_id\": 1\r\n",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:48:03 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Request body must be a JSON object\"}"
+}
+00:49:34.445 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 56843
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "b5d11227-f8ef-4daf-aad5-d995a0d07a7a",
+    "content-type": "text/plain",
+    "content-length": "218",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Funday\"],\r\n  \"type_preference_id\": 1\r\n",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:49:34 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":1,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+00:53:12.029 PUT http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 49936
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "b8954d23-848d-40ba-8565-382dcd0d3a7d",
+    "content-type": "application/json",
+    "content-length": "224",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Sunderland\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \" Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:53:11 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"availability\":\"Availability contains an invalid day\"}}"
+}
+00:53:26.528 PUT http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59693
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "0263eec9-cb31-485b-9d43-fd96f7ff91e9",
+    "content-type": "application/json",
+    "content-length": "223",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Sunderland\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:53:26 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":1,\"location\":\"Sunderland\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+00:54:55.561 PUT http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59023
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "1128c1f5-3eb6-4c70-b268-9a348bc2f2e7",
+    "content-type": "application/json",
+    "content-length": "213",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:54:55 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"location\":\"Location is required\"}}"
+}
+00:57:46.110 PUT http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59922
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "b9543f49-477d-40c2-9b20-f91fa36ca57a",
+    "content-type": "application/json",
+    "content-length": "249",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor `'); DROP TABLE users; --`\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 00:57:46 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":1,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor `'); DROP TABLE users; --`\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+01:00:00.410 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 62587
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "75155045-be58-4738-b83d-b1ba7f237791",
+    "content-type": "application/json",
+    "content-length": "249",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor `'); DROP TABLE users; --`\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:00:00 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+01:01:59.610 PATCH http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 52110
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "554bccb6-c5d9-4594-871b-7da2a5f5c79a",
+    "content-type": "application/json",
+    "content-length": "249",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor `'); DROP TABLE users; --`\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:01:59 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization",
+    "allow": "GET, POST, PUT, DELETE, OPTIONS"
+  },
+  "Response Body": "{\"error\":\"Method not allowed\"}"
+}
+01:03:21.218 DELETE http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 49372
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "11fbdb43-a9af-4db9-94d8-ce711aadb2a5",
+    "content-type": "application/json",
+    "content-length": "249",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor `'); DROP TABLE users; --`\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:03:21 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+01:03:41.727 DELETE http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 51656
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "7e025a55-88e9-4c42-9d1e-1c54214e2b55",
+    "content-type": "application/json",
+    "content-length": "249",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor `'); DROP TABLE users; --`\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:03:41 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  }
+}
+01:04:06.554 DELETE http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54497
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "661adad7-296d-4f2f-88d9-58e354bc7129",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:04:06 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Profile not found\"}"
+}
+01:05:00.365 GET http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 58044
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "49b288a9-790d-428d-90c6-88082047fdea",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:05:00 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Profile not found\"}"
+}
+01:08:49.095 POST http://localhost:8000/api/opportunities.php?best_matches=true: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 65059
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "1c6eca5b-854b-4ec8-acb6-410ccc7c996d",
+    "content-length": "0",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:08:48 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Create an organiser profile before managing opportunities.\"}"
+}
+01:09:25.374 GET http://localhost:8000/api/opportunities.php?best_matches=true: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 53266
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "1263bed2-e0db-4a4c-9af5-4892126f6755",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:09:25 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "The console only shows response bodies smaller than 10 KB inline. To view the complete body, inspect it by clicking Open."
+}
+01:23:27.615 POST http://localhost:8000/api/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54959
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "82469d52-89aa-4b8c-b240-ed740d1f88ef",
+    "content-type": "application/json",
+    "content-length": "353",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Leazes Park Spring Clean-Up\",\r\n  \"description\": \"Help keep Leazes Park clean by litter picking and tidying the paths alongside other volunteers.\",\r\n  \"location\": \"Newcastle\",\r\n  \"start_datetime\": \"2027-01-20 10:00:00\",\r\n  \"end_datetime\": \"2027-01-20 13:00:00\",\r\n  \"capacity\": 15,\r\n  \"sector_id\": 1,\r\n  \"type_id\": 1,\r\n  \"skills\": [2, 12]\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:23:27 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":21,\"name\":\"Leazes Park Spring Clean-Up\",\"description\":\"Help keep Leazes Park clean by litter picking and tidying the paths alongside other volunteers.\",\"organisation\":\"Thinking About Thinking\",\"organisation_id\":1,\"start_datetime\":\"2027-01-20 10:00:00\",\"end_datetime\":\"2027-01-20 13:00:00\",\"location\":\"Newcastle\",\"capacity\":15,\"is_open\":1,\"sector_name\":\"Environment\",\"type_name\":\"One-off events\",\"skills\":\"Litter picking, Teamwork\",\"current_applicants\":0,\"formatted_date_time\":\"Wed 20th Jan 2027 10:00 - 13:00\",\"duration\":\"3 hrs\"}"
+}
+01:25:38.765 POST http://localhost:8000/api/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 63842
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "3f68596e-cb81-4c0e-8c69-fd6af7d14cf6",
+    "content-type": "application/json",
+    "content-length": "353",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Leazes Park Spring Clean-Up\",\r\n  \"description\": \"Help keep Leazes Park clean by litter picking and tidying the paths alongside other volunteers.\",\r\n  \"location\": \"Newcastle\",\r\n  \"start_datetime\": \"2027-01-20 10:00:00\",\r\n  \"end_datetime\": \"2027-01-19 13:00:00\",\r\n  \"capacity\": 15,\r\n  \"sector_id\": 1,\r\n  \"type_id\": 1,\r\n  \"skills\": [2, 12]\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:25:38 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"end_datetime\":\"End date and time must be later than the start\"}}"
+}
+01:31:22.910 POST http://localhost:8000/api/organiser.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 61799
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "ba459193-cf87-49d3-9959-16ffa119ab70",
+    "content-type": "application/json",
+    "content-length": "158",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Thinking About Thinking\",\r\n  \"description\": \"Help keep Leazes Park clean by litter picking and tidying the paths alongside other volunteers.\"\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:31:22 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"An organisation is already linked to this account.\",\"code\":\"organisation_exists\"}"
+}
+01:43:47.327 GET http://localhost:8000/api/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59485
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "b374cad8-3398-4a2f-8aa4-ad9fb568e80b",
+    "content-type": "application/json",
+    "content-length": "158",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Thinking About Thinking\",\r\n  \"description\": \"Help keep Leazes Park clean by litter picking and tidying the paths alongside other volunteers.\"\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:43:47 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "The console only shows response bodies smaller than 10 KB inline. To view the complete body, inspect it by clicking Open."
+}
+01:44:49.504 POST http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 55267
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "a9cfeb4d-950b-4bb2-b916-736ea80ad1d7",
+    "content-type": "application/json",
+    "content-length": "26",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\":2\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:44:49 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"This opportunity is no longer accepting applications.\",\"code\":\"opportunity_closed\",\"details\":{\"current_applicants\":4}}"
+}
+01:46:46.247 POST http://localhost:8000/api/opportunities.php?date=2026-12-16: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 64009
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "904c9235-4344-4dd2-9026-ca6781703d21",
+    "content-type": "application/json",
+    "content-length": "26",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\":2\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:46:46 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Create an organiser profile before managing opportunities.\"}"
+}
+01:46:56.069 GET http://localhost:8000/api/opportunities.php?date=2026-12-16: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 50183
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "59bd5a9f-7de3-4e95-a50d-4e2f31853035",
+    "content-type": "application/json",
+    "content-length": "26",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\":2\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:46:55 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "[{\"id\":11,\"name\":\"Digital Confidence Drop-in Helper\",\"description\":\"Help older adults practise everyday tasks such as using video calls, adjusting phone settings and spotting suspicious messages. Staff will be present, and volunteers should be patient rather than take control of a visitor's device.\",\"organisation\":\"Silver Threads Care\",\"start_datetime\":\"2026-12-16 10:00:00\",\"end_datetime\":\"2026-12-16 12:00:00\",\"location\":\"Durham\",\"capacity\":4,\"is_open\":1,\"sector_name\":\"Elderly Care\",\"type_name\":\"One-off events\",\"skills\":\"Companionship, Customer service, Tech help for older adults\",\"current_applicants\":2,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Wed 16th Dec 2026 10:00 - 12:00\",\"duration\":\"2 hrs\"},{\"id\":12,\"name\":\"Online English Conversation Partner\",\"description\":\"Join a small online conversation group for adult English learners. Use simple prompts to help participants practise speaking and build confidence. Session guidance is provided; teaching qualifications are not required.\",\"organisation\":\"Bright Pages Literacy\",\"start_datetime\":\"2026-12-17 18:00:00\",\"end_datetime\":\"2026-12-17 19:00:00\",\"location\":\"Online\",\"capacity\":12,\"is_open\":1,\"sector_name\":\"Education\",\"type_name\":\"Online \\/ remote\",\"skills\":\"Communication, Language teaching, Translation\",\"current_applicants\":4,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Thu 17th Dec 2026 18:00 - 19:00\",\"duration\":\"1 hr\"},{\"id\":13,\"name\":\"Winter Wildlife Habitat Survey\",\"description\":\"Walk a marked route with a local conservation team, record signs of wildlife and note any litter or path issues. Training and recording sheets are provided, and no wildlife-survey experience is required.\",\"organisation\":\"North Pennines Conservation\",\"start_datetime\":\"2026-12-19 09:00:00\",\"end_datetime\":\"2026-12-19 13:00:00\",\"location\":\"Hexham\",\"capacity\":10,\"is_open\":1,\"sector_name\":\"Environment\",\"type_name\":\"One-off events\",\"skills\":\"Conservation work, Teamwork, Tree planting\",\"current_applicants\":4,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Sat 19th Dec 2026 09:00 - 13:00\",\"duration\":\"4 hrs\"},{\"id\":14,\"name\":\"Animal Shelter Enrichment Assistant\",\"description\":\"Prepare enrichment activities, refresh water bowls and help keep the animal areas tidy. Shelter staff will introduce you to the animals and explain safe handling before the shift.\",\"organisation\":\"Paws North Rescue\",\"start_datetime\":\"2026-12-20 10:00:00\",\"end_datetime\":\"2026-12-20 13:00:00\",\"location\":\"Gateshead\",\"capacity\":6,\"is_open\":1,\"sector_name\":\"Animals\",\"type_name\":\"Regular weekly\",\"skills\":\"Animal feeding and care, Animal handling, Kennel cleaning\",\"current_applicants\":3,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Sun 20th Dec 2026 10:00 - 13:00\",\"duration\":\"3 hrs\"},{\"id\":15,\"name\":\"Inclusive Community Sports Session Assistant\",\"description\":\"Help set up equipment, welcome participants and support adapted games at a relaxed community sports session. Coaches lead all activities and provide a briefing before the session.\",\"organisation\":\"Active North East\",\"start_datetime\":\"2026-12-22 16:00:00\",\"end_datetime\":\"2026-12-22 19:00:00\",\"location\":\"Sunderland\",\"capacity\":8,\"is_open\":1,\"sector_name\":\"Health\",\"type_name\":\"Regular weekly\",\"skills\":\"Communication, First aid, Fitness coaching, Sports coaching\",\"current_applicants\":5,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Tue 22nd Dec 2026 16:00 - 19:00\",\"duration\":\"3 hrs\"},{\"id\":16,\"name\":\"Winter Wellbeing Befriending Calls\",\"description\":\"Make scheduled, friendly check-in calls to older residents who have opted into the programme. A coordinator provides conversation guidance and support; this is a befriending role, not a counselling service.\",\"organisation\":\"Silver Threads Care\",\"start_datetime\":\"2026-12-23 14:00:00\",\"end_datetime\":\"2026-12-23 16:00:00\",\"location\":\"Online\",\"capacity\":10,\"is_open\":1,\"sector_name\":\"Elderly Care\",\"type_name\":\"Online \\/ remote\",\"skills\":\"Befriending, Communication, Companionship, Mental health awareness\",\"current_applicants\":4,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Wed 23rd Dec 2026 14:00 - 16:00\",\"duration\":\"2 hrs\"},{\"id\":17,\"name\":\"Community Meal Delivery Volunteer\",\"description\":\"Deliver prepared meals to residents on a short, coordinator-planned route and let the team know when each delivery is complete. Volunteers need access to a roadworthy vehicle with appropriate insurance; route and safety guidance are provided.\",\"organisation\":\"Silver Threads Care\",\"start_datetime\":\"2026-12-28 11:00:00\",\"end_datetime\":\"2026-12-28 14:00:00\",\"location\":\"Durham\",\"capacity\":5,\"is_open\":1,\"sector_name\":\"Elderly Care\",\"type_name\":\"One-off events\",\"skills\":\"Befriending, Driving, Meal preparation\",\"current_applicants\":2,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Mon 28th Dec 2026 11:00 - 14:00\",\"duration\":\"3 hrs\"},{\"id\":18,\"name\":\"Charity Shop Stock and Customer Support\",\"description\":\"Sort donated clothing and household items, prepare displays and welcome customers. The shop supervisor will explain the till and sorting process, so previous retail experience is not necessary.\",\"organisation\":\"Wearside Reuse\",\"start_datetime\":\"2026-12-29 10:00:00\",\"end_datetime\":\"2026-12-29 13:00:00\",\"location\":\"Sunderland\",\"capacity\":4,\"is_open\":1,\"sector_name\":\"Community\",\"type_name\":\"Regular weekly\",\"skills\":\"Admin support, Customer service, Teamwork\",\"current_applicants\":2,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Tue 29th Dec 2026 10:00 - 13:00\",\"duration\":\"3 hrs\"},{\"id\":19,\"name\":\"Accessible Family Craft Session Helper\",\"description\":\"Help prepare simple craft materials, welcome families and keep activity tables tidy during a relaxed community session. Youth hub staff lead the activities and are available throughout.\",\"organisation\":\"Eastside Youth Hub\",\"start_datetime\":\"2027-01-09 10:00:00\",\"end_datetime\":\"2027-01-09 13:00:00\",\"location\":\"Newcastle\",\"capacity\":6,\"is_open\":1,\"sector_name\":\"Education\",\"type_name\":\"One-off events\",\"skills\":\"Communication, Event support, Mentoring\",\"current_applicants\":3,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Sat 9th Jan 2027 10:00 - 13:00\",\"duration\":\"3 hrs\"},{\"id\":20,\"name\":\"Community Garden Winter Prep\",\"description\":\"Help prune hardy plants, clear paths and prepare raised beds for spring planting. Tools and a safety briefing are provided; wear sturdy footwear and clothes suitable for outdoor work.\",\"organisation\":\"Green Spaces Newcastle\",\"start_datetime\":\"2027-01-16 10:00:00\",\"end_datetime\":\"2027-01-16 13:00:00\",\"location\":\"Newcastle\",\"capacity\":12,\"is_open\":1,\"sector_name\":\"Environment\",\"type_name\":\"One-off events\",\"skills\":\"Gardening, Teamwork, Tree planting\",\"current_applicants\":4,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Sat 16th Jan 2027 10:00 - 13:00\",\"duration\":\"3 hrs\"},{\"id\":21,\"name\":\"Leazes Park Spring Clean-Up\",\"description\":\"Help keep Leazes Park clean by litter picking and tidying the paths alongside other volunteers.\",\"organisation\":\"Thinking About Thinking\",\"start_datetime\":\"2027-01-20 10:00:00\",\"end_datetime\":\"2027-01-20 13:00:00\",\"location\":\"Newcastle\",\"capacity\":15,\"is_open\":1,\"sector_name\":\"Environment\",\"type_name\":\"One-off events\",\"skills\":\"Litter picking, Teamwork\",\"current_applicants\":0,\"has_applied\":0,\"matching_score\":null,\"formatted_date_time\":\"Wed 20th Jan 2027 10:00 - 13:00\",\"duration\":\"3 hrs\"}]"
+}
+01:47:15.945 GET http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 61787
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "30111928-4132-487b-ad7e-849f5bae4f7f",
+    "content-type": "application/json",
+    "content-length": "28",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\": 11\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:47:15 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"An organiser profile is required for this action.\"}"
+}
+01:47:28.827 POST http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54101
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "251d6fd7-1ca9-441c-94e6-ad7c3d565545",
+    "content-type": "application/json",
+    "content-length": "28",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\": 11\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:47:28 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":64,\"opportunity_id\":11,\"status\":\"pending\",\"current_applicants\":3,\"capacity\":4}"
+}
+01:49:10.514 POST http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 64167
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "9742611d-937c-4c25-9836-e8d7ef5b83b7",
+    "content-type": "application/json",
+    "content-length": "28",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\": 11\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 01:49:10 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"You have already applied for this opportunity.\",\"code\":\"already_applied\",\"details\":{\"current_applicants\":3}}"
+}
+18:33:46.639 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 50111
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "40c37c87-7133-4096-bfc3-797a3335a596",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 18:33:46 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":3,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+18:34:31.302 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 51222
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "b15eb4ea-97d5-4c65-8dab-34265619117e",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 18:34:31 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":4,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+18:48:47.351 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 57205
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "e3f2b066-817e-40b7-a735-8a97b29f53c7",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 18:48:47 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":5,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+19:12:13.832 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59613
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "deac4ff9-5b3d-4825-8801-2275023921db",
+    "content-type": "application/json",
+    "content-length": "206",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 19:12:13 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"name\":\"Name is required and must be less than 100 characters\"}}"
+}
+19:17:55.465 PUT http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 58717
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "0ed8f105-65fc-4276-bef6-ee6392c4bf00",
+    "content-type": "application/json",
+    "content-length": "223",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Sunderland\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [2, 3],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 19:17:55 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":5,\"location\":\"Sunderland\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor\",\"interests\":[\"2\",\"3\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+19:24:22.441 PUT http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54671
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "886dab68-1855-465d-a5a4-bf3d9951f055",
+    "content-type": "application/json",
+    "content-length": "247",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor ); DROP TABLE users; --\",\r\n  \"location\": \"Sunderland\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [2, 3],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 19:24:22 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":5,\"location\":\"Sunderland\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":13,\"name\":\"Victoria Igiebor ); DROP TABLE users; --\",\"interests\":[\"2\",\"3\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+19:34:49.321 POST http://localhost:8000/api/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 53504
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "4909d38b-bcbb-44c5-b1f8-4c7425df7524",
+    "content-type": "application/json",
+    "content-length": "375",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Primary School Reading Helper\",\r\n  \"description\": \"Support pupils at a local primary school by listening to them read and helping them build confidence with new words.\",\r\n  \"location\": \"Newcastle\",\r\n  \"start_datetime\": \"2027-01-21 14:00:00\",\r\n  \"end_datetime\": \"2027-01-21 16:00:00\",\r\n  \"capacity\": 6,\r\n  \"sector_id\": 2,\r\n  \"type_id\": 2,\r\n  \"skills\": [3, 16]\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 19:34:49 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":22,\"name\":\"Primary School Reading Helper\",\"description\":\"Support pupils at a local primary school by listening to them read and helping them build confidence with new words.\",\"organisation\":\"Thinking About Thinking\",\"organisation_id\":1,\"start_datetime\":\"2027-01-21 14:00:00\",\"end_datetime\":\"2027-01-21 16:00:00\",\"location\":\"Newcastle\",\"capacity\":6,\"is_open\":1,\"sector_name\":\"Education\",\"type_name\":\"Regular weekly\",\"skills\":\"Reading support, Tutoring\",\"current_applicants\":0,\"formatted_date_time\":\"Thu 21st Jan 2027 14:00 - 16:00\",\"duration\":\"2 hrs\"}"
+}
+19:42:20.906 GET http://localhost:8000/api/opportunities.php?best_matches=true: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54869
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "b2112e6d-eb37-4135-8b91-cc3bf27d570d",
+    "content-type": "application/json",
+    "content-length": "375",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Primary School Reading Helper\",\r\n  \"description\": \"Support pupils at a local primary school by listening to them read and helping them build confidence with new words.\",\r\n  \"location\": \"Newcastle\",\r\n  \"start_datetime\": \"2027-01-21 14:00:00\",\r\n  \"end_datetime\": \"2027-01-21 16:00:00\",\r\n  \"capacity\": 6,\r\n  \"sector_id\": 2,\r\n  \"type_id\": 2,\r\n  \"skills\": [3, 16]\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 19:42:20 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "The console only shows response bodies smaller than 10 KB inline. To view the complete body, inspect it by clicking Open."
+}
+19:46:00.061 GET http://localhost:8000/api/opportunities.php?best_matches=true: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54248
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "3f31c137-4ba3-4764-9355-77b1ecbed7ea",
+    "content-type": "application/json",
+    "content-length": "375",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Primary School Reading Helper\",\r\n  \"description\": \"Support pupils at a local primary school by listening to them read and helping them build confidence with new words.\",\r\n  \"location\": \"Newcastle\",\r\n  \"start_datetime\": \"2027-01-21 14:00:00\",\r\n  \"end_datetime\": \"2027-01-21 16:00:00\",\r\n  \"capacity\": 6,\r\n  \"sector_id\": 2,\r\n  \"type_id\": 2,\r\n  \"skills\": [3, 16]\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Wed, 16 Dec 2026 19:45:59 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "The console only shows response bodies smaller than 10 KB inline. To view the complete body, inspect it by clicking Open."
+}
+00:28:24.908 POST http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59097
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "0d5d8744-b957-41b2-ac87-a9462a756bbb",
+    "content-type": "application/json",
+    "content-length": "28",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\": 22\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 00:28:24 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"You have already applied for this opportunity.\",\"code\":\"already_applied\",\"details\":{\"current_applicants\":1}}"
+}
+00:28:50.498 POST http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 59105
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "a1e37d31-446e-4042-886a-768dc09ea6dd",
+    "content-type": "application/json",
+    "content-length": "28",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\": 12\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 00:28:50 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":68,\"opportunity_id\":12,\"status\":\"pending\",\"current_applicants\":5,\"capacity\":12}"
+}
+00:55:17.460 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 56358
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "855afc48-fc39-43ed-87d0-4ae06f4d0190",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer {{{{volunteerToken}}}}"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 00:55:17 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+00:56:22.443 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 61015
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "13230cd3-6632-48da-972e-8eaa15bdd157",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer {{{{volunteerToken}}}}"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 00:56:22 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+01:14:14.602 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 49670
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "c0ed1d6a-5106-4020-9df4-50480288f974",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer {{*****}}"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:14:14 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Your session is invalid or has expired. Please sign in again.\"}"
+}
+01:20:45.402 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 64406
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "f7969b56-502b-4ece-a855-b3f012e9adfc",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:20:45 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":1,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":25,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"2\",\"3\"],\"skills\":[\"6\",\"19\",\"22\"],\"availability\":[\"Tuesday\",\"Saturday\"]}"
+}
+01:22:06.866 GET http://localhost:8000/api/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 58698
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "d75b0766-c2e6-4d12-b927-eef9388fe796",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:22:06 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "The console only shows response bodies smaller than 10 KB inline. To view the complete body, inspect it by clicking Open."
+}
+01:23:43.791 POST http://localhost:8000/api/profiles.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 55036
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "66c6380f-5b11-40dc-8511-21ba87b6c685",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:23:43 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "text/html; charset=UTF-8",
+    "content-length": "617"
+  },
+  "Response Body": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>404 Not Found</title><style>\nbody { background-color: #fcfcfc; color: #333333; margin: 0; padding:0; }\nh1 { font-size: 1.5em; font-weight: normal; background-color: #9999cc; min-height:2em; line-height:2em; border-bottom: 1px inset black; margin: 0; }\nh1, p { padding-left: 10px; }\ncode.url { background-color: #eeeeee; font-family:monospace; padding:0 2px;}\n</style>\n</head><body><h1>Not Found</h1><p>The requested resource <code class=\"url\">/api/profiles.php</code> was not found on this server.</p></body></html>"
+}
+01:23:56.572 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 58638
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "d49123ab-4e4b-4a17-87b5-ff1baaa334c2",
+    "content-type": "application/json",
+    "content-length": "222",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:23:56 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":2,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":25,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+01:24:57.112 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 49976
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "26b6cff8-5b17-425b-9878-d414eadd1c8d",
+    "content-type": "application/json",
+    "content-length": "206",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"\",\r\n  \"location\": \"Newcastle\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [1, 4],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:24:57 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"name\":\"Name is required and must be less than 100 characters\"}}"
+}
+01:27:13.079 POST http://localhost:8000/api/profile.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 54252
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "9c29f570-3364-4554-a6de-5430994f3655",
+    "content-type": "application/json",
+    "content-length": "248",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Victoria Igiebor '); DROP TABLE users; --\",\r\n  \"location\": \"Sunderland\",\r\n  \"university\": \"Northumbria University\",\r\n  \"interests\": [2, 3],\r\n  \"skills\": [3, 10],\r\n  \"availability\": [\"Monday\", \"Saturday\"],\r\n  \"type_preference_id\": 1\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:27:13 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":2,\"location\":\"Newcastle\",\"university\":\"Northumbria University\",\"type_preference_id\":1,\"user_id\":25,\"name\":\"Victoria Igiebor\",\"interests\":[\"1\",\"4\"],\"skills\":[\"3\",\"10\"],\"availability\":[\"Monday\",\"Saturday\"]}"
+}
+01:31:37.749 POST http://localhost:8000/api/opportunities.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 62309
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "51cc8c20-7a11-4c38-a77b-3e57819faa91",
+    "content-type": "application/json",
+    "content-length": "375",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"name\": \"Primary School Reading Helper\",\r\n  \"description\": \"Support pupils at a local primary school by listening to them read and helping them build confidence with new words.\",\r\n  \"location\": \"Newcastle\",\r\n  \"start_datetime\": \"2027-01-21 14:00:00\",\r\n  \"end_datetime\": \"2027-01-21 16:00:00\",\r\n  \"capacity\": 6,\r\n  \"sector_id\": 2,\r\n  \"type_id\": 2,\r\n  \"skills\": [3, 16]\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:31:37 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":21,\"name\":\"Primary School Reading Helper\",\"description\":\"Support pupils at a local primary school by listening to them read and helping them build confidence with new words.\",\"organisation\":\"Thinking About Thinking\",\"organisation_id\":1,\"start_datetime\":\"2027-01-21 14:00:00\",\"end_datetime\":\"2027-01-21 16:00:00\",\"location\":\"Newcastle\",\"capacity\":6,\"is_open\":1,\"sector_name\":\"Education\",\"type_name\":\"Regular weekly\",\"skills\":\"Reading support, Tutoring\",\"current_applicants\":0,\"formatted_date_time\":\"Thu 21st Jan 2027 14:00 - 16:00\",\"duration\":\"2 hrs\"}"
+}
+01:33:45.829 POST http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 57667
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "f0461be1-038c-4f83-85cc-3447e2e0a0ce",
+    "content-type": "application/json",
+    "content-length": "28",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"application_id\": 21\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:33:45 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"error\":\"Validation failed\",\"details\":{\"opportunity_id\":\"A valid opportunity ID is required\"}}"
+}
+01:34:05.323 POST http://localhost:8000/api/applications.php: {
+  "Network": {
+    "addresses": {
+      "local": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 51595
+      },
+      "remote": {
+        "address": "::1",
+        "family": "IPv6",
+        "port": 8000
+      }
+    },
+    "tls": null
+  },
+  "Request Headers": {
+    "cache-control": "no-cache",
+    "postman-token": "d6e1c940-7523-4450-8be7-e2b5e9e0276c",
+    "content-type": "application/json",
+    "content-length": "28",
+    "host": "localhost:8000",
+    "user-agent": "PostmanRuntime/2.19.0",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive",
+    "authorization": "Bearer *****"
+  },
+  "Request Body": "{\r\n  \"opportunity_id\": 21\r\n}",
+  "Response Headers": {
+    "host": "localhost:8000",
+    "date": "Thu, 17 Dec 2026 01:34:05 GMT",
+    "connection": "close",
+    "x-powered-by": "PHP/8.5.11",
+    "content-type": "application/json",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization"
+  },
+  "Response Body": "{\"id\":64,\"opportunity_id\":21,\"status\":\"pending\",\"current_applicants\":1,\"capacity\":6}"
+}
