@@ -3,10 +3,10 @@
 require_once __DIR__ . "/vendor/autoload.php";
 Dotenv\Dotenv::createMutable(__DIR__)->safeLoad();
 
-const DB_HOST = "localhost";
-const DB_NAME = "helping_hands";
-const DB_USER = "root";
-const DB_PASS = "zdlamkbozzuald@@24";
+define("DB_HOST", $_ENV["DB_HOST"] ?? "localhost");
+define("DB_NAME", $_ENV["DB_NAME"] ?? "helping_hands");
+define("DB_USER", $_ENV["DB_USER"] ?? "root");
+define("DB_PASS", $_ENV["DB_PASS"] ?? "");
 
 // function that enstamblishes connection with the database
 function getDBConnection() {
