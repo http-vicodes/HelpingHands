@@ -1,6 +1,6 @@
 # Helping Hands: Testing Log
 
-This file records how the coded features of Helping Hands are tested, following the testing plan: requirements and acceptance criteria, unit tests, manual API testing, and bottom-up integration testing, supported by regression testing and a self-review checklist.
+This file records how the coded features of Helping Hands are tested, following the testing plan: requirements and acceptance criteria, unit tests, manual API testing, and bottom-up integration testing, supported by a self-review checklist.
 
 **Coded features:** Volunteer Profile, Opportunity Recommendations, Opportunity Management
 **Simulated (Wizard of Oz) features:** tested through the designers' usability testing plan
@@ -76,7 +76,7 @@ vendor/bin/phpunit tests
 | API02 | AC1 | `POST /api/profile.php` | Valid profile | 201, saved profile returned | 201, saved profile returned | PASS | 16/12/2026 |
 | API03 | FR2 | `GET /api/profile.php` | Profile exists | 200, saved details returned |200 OK Request successful. | PASS | 16/12/2026 |
 | API04 | AC3 | `POST /api/profile.php` | Empty name | 400, validation error for `name` |  400 Bad Request. Validation failed: "Name is required and must be less than 100 characters" | PASS | 16/12/2026 |
-| API05 | AC2 | `POST /api/profile.php` | Invalid availability day ("Funday") | 400, validation error for `availability` |  400 Bad Request. Validation failed: "Availability contains an invalid day" | PASS | 16/12/2026 |
+| API05 | AC2 | `POST /api/profile.php` | Invalid availability day such as ("Funday") | 400, validation error for `availability` |  400 Bad Request. Validation failed: "Availability contains an invalid day" | PASS | 16/12/2026 |
 | API06 | AC2 | `POST /api/profile.php` | Body that is not valid JSON | 400, "Request body must be a JSON object" |  400 Bad Request. "Request must be a JSON object" | PASS | 16/12/2026 |
 | API07 | FR2 | `PUT /api/profile.php` | Valid profile with an updated location | 200, updated details returned | 200 OK Request successful. Data returned with new updated location | PASS | 16/12/2026 |
 | API08 | AC3 | `PUT /api/profile.php` | Empty location | 400, validation error for `location` |  400 Bad Request. Validation failed: "Location is required" | PASS | 16/12/2026 |
@@ -96,45 +96,47 @@ vendor/bin/phpunit tests
 
 ## 4. Integration tests (bottom-up)
 
-### Level 1: API and database (Postman + phpMyAdmin)
+### Level 1: API and database (Postman + SQLTools)
 
 | Test ID | AC | Steps | Expected result | Actual | Result | Date |
 |---|---|---|---|---|---|---|
-| IT1 | | Send a valid profile in Postman, then check phpMyAdmin | 201; new rows in `profiles`, `profile_interests`, `profile_availability` | | | |
-| IT2 | | Send an invalid profile, then check phpMyAdmin | 400; no new rows saved | | | |
+| IT1 | AC1 | Send a valid POST request to the profile endpoint, then check the database | 201; new row in the profile table, matching rows in `profile_interests`, `profile_skills` and `profile_availability` junction tables | 201 status code and new rows added in the profile and junctions table in accordance to the body of the POST request | PASS | 16/12/2026 |
+| IT2 | AC3 | Send a profile with an empty name, then check the database | 400; no new or changed rows in any profile table | 400 Bad Request: "Name is required and must be less than an 100 characters". No rows added to the profile table | PASS | 16/12/2026 |
+| IT3 | FR2 | Send PUT request to the profile endpoint with a new location and different interests, then check the database | 200; location column updated in the profile table, and `profile_interests` junction table holds only the new selections of interest contained in the request body | 200 OK Request in postman, updated rows in profile (location) and profile interests tables| PASS | 16/12/2026 |
+| IT4 | AC4 | Send PUT request to the profile endpoint with the current name + `'); DROP TABLE users; --`, then check the database | 200; name stored exactly as typed in the request in users table, all tables still exist | 200 OK request in postman, name stored as a string in the users table and database remains not effected| PASS | 16/12/2026 |
+| IT5 | FR5 | With an organiser token, send a valid POST request to the opportunities endpoint with sought for skills in its body, then check the database | 201; new row in `opportunities` table linked to the organiser's organisation, and matching rows in `opportunity_skills` junction table | 201 Created status code from postman and new row was added to the opportunities table | PASS | 16/12/2026 |
+| IT6 | FR7 | As a volunteer, send a POST request to the applications endpoint for an opportunity, then check the database | 201; new row in `applications` table with the volunteer's id and status as `pending` | 201 status code in postman and new row in `applications` table with the volunteer's id and status as `pending`| PASS | 17/12/2026 |
 
 ### Level 2: Frontend, API and database (browser + DevTools)
 
 | Test ID | AC | Steps | Expected result | Actual | Result | Date |
 |---|---|---|---|---|---|---|
-| IT3 | | Fill in and submit the profile form | Request contains form data; 201; success message shown; rows saved | | | |
-| IT4 | | Submit the form with a required field empty | 400; error shown under the field; nothing saved | | | |
+| IT8 | AC1 | In the profile page, fill in the profile form with valid details and submit while keeping devtool's networking tab open | a POST request to the endpoint appears in the network tab with a status code that signals its success, and a confirmation gets shown in the interface | The POST request's body contains the form data; and was successful in the creation as it returned status code 201; confirmation shown in the interface | PASS | 17/12/2026 |
+| IT9 | AC3 | Submit the profile form with a required field empty while keeping devtool's networking tab open | nothing changes in the networking tab and a client-side error message appears in the interface |  a red error get shown under the required empty field; no profile gets saved and no requests was sent | PASS | 17/12/2026 |
+| IT10 | FR2 | Open a saved profile and click to edit it, change any of the details and save while keeping devtool's networking tab open | PUT request appears in the network tab with a status code 200 OK and the updated details shown on the page and in the database | Form loads pre-filled with the same information; PUT request returns status code 200 OK and the updated details shown on the page and in the database | PASS | 17/12/2026 |
+| IT11 | FR5 | Sign in as an organiser, create an opportunity through the organiser dashboard page form while keeping devtool's networking tab open| a POST request appears in the network tab with a 201 status code | POST request returns 201 status code; the new opportunity appears on the Find Opportunities page | PASS | 17/12/2026 |
+| IT12 | FR3 | Sign in as a volunteer with an existing profile, open Find Opportunities and turn on "Show my best matches first" while keeping devtool's networking tab open | a GET request with a query parameter to the endpoint appears in the network tab and the opportunity gets added to the search page | GET request with `best_matches=true` as a query parameters returns 200; best matches appear first with their a mini report explaining the reason in the interface | PASS | 17/12/2026 |
+| IT13 | FR7 | Sign in as a volunteer, click to apply on an opportunity while keeping devtool's networking tab open |  a POST request to the endpoint appears in the network tab with a status code that signals its success, and a confirmation gets shown in the interface | POST request returns status code 201; the page confirms the application to the opportunity | PASS | 17/12/2026 |
 
 ---
-
 ## 5. Self-review checklist
 
-Completed before each commit (see the pull request template).
-
 **Requirements**
-- [] The change meets the acceptance criteria for its requirement IDs
-- [ ] The commit message references the requirement
+- [x] The change meets the acceptance criteria for its requirement IDs
 
 **Testing**
-- [ ] Unit tests pass
-- [ ] Postman collection runs without failures
-- [ ] Error cases tested, not only the successful path
+- [x] Unit tests pass
+- [x] API test case pass
+- [x] If there were any errors cases, they go recorded and fixed
 
 **Security and data**
-- [ ] Input validated on both frontend and backend
-- [ ] Queries use prepared statements
-- [ ] No credentials committed
+- [x] Input validated on both frontend and backend
+- [x] Queries use prepared statements
 
 **Code quality**
-- [ ] Clear, consistent naming
-- [ ] No leftover debug code or unused imports
+- [x] Clear, consistent naming
+- [x] No leftover debug code or unused imports
 
 **Frontend**
-- [+] Matches the Figma design
-- [ ] Works on a phone-sized screen
-- [ ] Every input has a label
+- [x] Matches the Figma design
+- [x] Every input has a label

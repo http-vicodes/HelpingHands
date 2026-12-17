@@ -21,8 +21,6 @@ const NavBar = () => {
         <nav className="flex justify-between font-medium font-nunito">
             <NavLink to="/" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Home</NavLink>
             <NavLink to="/opportunities" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Find Opportunities</NavLink>
-            {isStudent && <NavLink to="/dashboard" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>My Dashboard</NavLink>}
-            {isStudent && <NavLink to="/calendar" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>Calendar</NavLink>}
             {isStudent && <NavLink to="/profile" className={({ isActive }) => `m-5 rounded-md p-3 hover:bg-green-700 hover:text-white ${isActive ? 'bg-green-800 text-white' : ''}`}>My Profile</NavLink>}
             {isCharity && (
                 <NavLink
